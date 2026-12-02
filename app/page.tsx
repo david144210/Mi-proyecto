@@ -163,9 +163,6 @@ export default function Home() {
       text: 'Mira estos muebles increíbles 🎄✨',
       url: typeof window !== 'undefined' ? window.location.origin : '',
     }
-    // navigator.share abre el selector nativo del celular (WhatsApp, TikTok,
-    // Instagram, etc. — cualquiera que el usuario tenga instalado). No existe
-    // una forma de compartir directo "a TikTok" desde la web sin pasar por ahí.
     if (typeof navigator !== 'undefined' && (navigator as any).share) {
       try {
         await (navigator as any).share(shareData)
@@ -174,7 +171,6 @@ export default function Home() {
       }
       return
     }
-    // Escritorio (sin Web Share API): copiar el link como respaldo
     try {
       await navigator.clipboard.writeText(shareData.url)
       alert('Enlace copiado. Pégalo en TikTok o donde quieras compartirlo.')
@@ -270,17 +266,16 @@ export default function Home() {
   return (
     <div className="app-shell">
       <style>{`
-        /* PALETA NEUROMARKETING NAVIDEÑO (CONFORT + DESEO + CONFIANZA) */
         :root {
-          --bg-primary: #070F1F;           /* Azul noche profundo: autoridad y calma */
-          --bg-secondary: rgba(12, 23, 46, 0.78); /* Cristal translúcido para dejar respirar el fondo */
+          --bg-primary: #070F1F;
+          --bg-secondary: rgba(12, 23, 46, 0.72);
           --bg-card-solid: #0C172E;
-          --gold-primary: #D4AF37;         /* Dorado lujo: valor percibido */
-          --gold-bright: #FFE033;          /* Dorado cálido: activador de atención */
-          --xmas-crimson: #C92A3E;         /* Rojo festivo emocional */
-          --xmas-pine: #1B6B4E;            /* Verde pino armónico */
-          --text-main: #FFFFFF;            /* Máximo contraste */
-          --text-muted: #B8C4DA;           /* Legibilidad descansada */
+          --gold-primary: #D4AF37;
+          --gold-bright: #FFE033;
+          --xmas-crimson: #C92A3E;
+          --xmas-pine: #1B6B4E;
+          --text-main: #FFFFFF;
+          --text-muted: #CBD5E1;
         }
 
         @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
@@ -297,21 +292,31 @@ export default function Home() {
         
         .mascota-float {
           animation: float 4s ease-in-out infinite;
-          filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 28px rgba(255, 224, 51, 0.22));
+          filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 22px rgba(255, 224, 51, 0.2));
         }
 
-        .mascota-frame {
+        .mascota-float-alt {
+          animation: float 4.6s ease-in-out 1.1s infinite;
+          filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 22px rgba(255, 224, 51, 0.22));
+        }
+
+
+        .mascotas-duo {
+          display: flex;
+          align-items: flex-end;
+          justify-content: center;
+          gap: 18px;
+          flex-wrap: wrap;
           position: relative;
-          display: inline-flex;
+          padding: 16px;
+        }
+
+        .mascota-card-item {
+          position: relative;
+          display: flex;
+          flex-direction: column;
           align-items: center;
           justify-content: center;
-          padding: 22px;
-          border-radius: 36px;
-          background: radial-gradient(circle at 50% 48%, rgba(255, 224, 51, 0.16), rgba(201, 42, 62, 0.11) 54%, rgba(7, 15, 31, 0.45) 82%);
-          border: 1px solid rgba(212, 175, 55, 0.32);
-          backdrop-filter: blur(8px);
-          -webkit-backdrop-filter: blur(8px);
-          box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45), inset 0 0 36px rgba(255, 255, 255, 0.04);
         }
 
         .xmas-sparkle {
@@ -320,11 +325,11 @@ export default function Home() {
           pointer-events: none;
           animation: twinkle 3.2s ease-in-out infinite;
           text-shadow: 0 0 14px rgba(255, 224, 51, 0.8);
+          z-index: 3;
         }
 
         .xmas-ribbon-banner {
           background: linear-gradient(90deg, rgba(152, 23, 40, 0.92), rgba(12, 23, 46, 0.92) 50%, rgba(21, 84, 61, 0.92));
-          backdrop-filter: blur(10px);
           border-bottom: 1px solid rgba(212, 175, 55, 0.35);
           padding: 9px 5%;
           text-align: center;
@@ -334,15 +339,13 @@ export default function Home() {
           color: #FFF9EB;
         }
         
-        /* FONDO PRINCIPAL SEMITRANSPARENTE CON VELO DE LEGIBILIDAD (NEUROMARKETING VISUAL) */
         .app-shell { 
           min-height: 100vh; 
           font-family: "Inter", system-ui, sans-serif; 
           background-color: var(--bg-primary);
           background-image:
-              radial-gradient(circle at 50% 42%, rgba(7, 15, 31, 0.58) 0%, rgba(7, 15, 31, 0.44) 58%, rgba(7, 15, 31, 0.34) 100%),
-              linear-gradient(180deg, rgba(7, 15, 31, 0.48) 0%, rgba(12, 23, 46, 0.42) 50%, rgba(7, 15, 31, 0.56) 100%),
-              url('/fondo-principal.jpg');
+            linear-gradient(180deg, rgba(7, 15, 31, 0.48) 0%, rgba(12, 23, 46, 0.42) 50%, rgba(7, 15, 31, 0.56) 100%),
+            url('/fondo-principal.jpg');
           background-size: cover;
           background-position: center top;
           background-attachment: fixed;
@@ -351,11 +354,9 @@ export default function Home() {
           scroll-behavior: smooth;
         }
         
-        /* NAVBAR PREMIUM */
         .top-nav {
           display: flex; justify-content: space-between; align-items: center;
-          padding: 15px 5%; background: rgba(7, 15, 31, 0.84);
-          backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+          padding: 15px 5%; background: rgba(7, 15, 31, 0.88);
           position: fixed; top: 0; width: 100%;
           z-index: 1000;
           border-bottom: 1px solid rgba(212, 175, 55, 0.25);
@@ -376,7 +377,7 @@ export default function Home() {
           .nav-links-container {
             display: ${menuAbierto ? 'flex' : 'none'};
             flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%;
-            background: rgba(12, 23, 46, 0.96); backdrop-filter: blur(16px); padding: 25px; 
+            background: rgba(12, 23, 46, 0.97); padding: 25px; 
             border-bottom: 2px solid var(--gold-primary);
             box-shadow: 0 20px 40px rgba(0,0,0,0.65); z-index: 1001;
           }
@@ -385,7 +386,6 @@ export default function Home() {
           .login-modal-responsive { right: 5% !important; top: 70px !important; width: 90% !important; max-width: 320px; }
         }
 
-        /* HERO SECTION (ZONA DE PRIMERA IMPRESIÓN 3 SEGUNDOS) */
         .hero-section {
           display: flex; align-items: center; justify-content: space-between;
           padding: 145px 5% 80px; max-width: 1400px; margin: 0 auto;
@@ -398,14 +398,13 @@ export default function Home() {
           background: linear-gradient(135deg, #FFFFFF 0%, #FFF0A6 48%, var(--gold-primary) 100%);
           -webkit-background-clip: text; -webkit-text-fill-color: transparent;
           letter-spacing: -1px;
-          filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.35));
+          filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.45));
         }
 
         .xmas-pill {
           display: inline-flex; align-items: center; gap: 8px;
-          background: linear-gradient(135deg, rgba(201, 42, 62, 0.32), rgba(27, 107, 78, 0.28));
-          backdrop-filter: blur(10px);
-          border: 1px solid rgba(212, 175, 55, 0.5);
+          background: linear-gradient(135deg, rgba(201, 42, 62, 0.42), rgba(27, 107, 78, 0.38));
+          border: 1px solid rgba(212, 175, 55, 0.55);
           color: #FFF0A6;
           padding: 7px 16px;
           border-radius: 999px;
@@ -414,10 +413,9 @@ export default function Home() {
           letter-spacing: 1.1px;
           text-transform: uppercase;
           margin-bottom: 14px;
-          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
         }
 
-        /* BOTONES DE ALTA CONVERSIÓN */
         .btn-gold {
           background: linear-gradient(135deg, #FFE64D, #D4AF37, #FFE033);
           background-size: 200% 200%;
@@ -431,26 +429,22 @@ export default function Home() {
         .btn-gold:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 16px 32px rgba(255, 224, 51, 0.48); }
 
         .btn-outline {
-          border: 1.5px solid rgba(212, 175, 55, 0.75); color: #FFF0A6; 
+          border: 1.5px solid rgba(212, 175, 55, 0.8); color: #FFF0A6; 
           padding: 14px 32px; border-radius: 50px; text-decoration: none; font-weight: 600;
-          transition: all 0.3s ease; background: rgba(12, 23, 46, 0.65);
-          backdrop-filter: blur(10px);
+          transition: all 0.3s ease; background: rgba(12, 23, 46, 0.72);
         }
-        .btn-outline:hover { background: rgba(201, 42, 62, 0.25); border-color: var(--gold-bright); color: #FFFFFF; transform: translateY(-2px); }
+        .btn-outline:hover { background: rgba(201, 42, 62, 0.3); border-color: var(--gold-bright); color: #FFFFFF; transform: translateY(-2px); }
 
-        /* ESTADÍSTICAS DE AUTORIDAD Y PRUEBA SOCIAL */
         .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 42px; }
         .stats-card { 
-          background: linear-gradient(160deg, rgba(12, 23, 46, 0.82), rgba(201, 42, 62, 0.10));
+          background: linear-gradient(160deg, rgba(12, 23, 46, 0.74), rgba(201, 42, 62, 0.14));
           padding: 20px; border-radius: 20px; 
-          text-align: center; border: 1px solid rgba(212, 175, 55, 0.24);
-          backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+          text-align: center; border: 1px solid rgba(212, 175, 55, 0.28);
           transition: transform 0.3s ease, border-color 0.3s ease;
           box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
         }
         .stats-card:hover { transform: translateY(-5px); border-color: rgba(255, 224, 51, 0.55); }
 
-        /* SECCIONES Y GRID CON GLASSMORPHISM */
         .section-padding { padding: 100px 5%; max-width: 1400px; margin: 0 auto; }
         .divider {
           height: 2px;
@@ -461,9 +455,8 @@ export default function Home() {
         .producto-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 50px; }
         .producto-card { 
           background: var(--bg-secondary);
-          backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
           border-radius: 24px; overflow: hidden; 
-          border: 1px solid rgba(212, 175, 55, 0.22);
+          border: 1px solid rgba(212, 175, 55, 0.26);
           transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.3s ease; 
           position: relative;
           box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
@@ -491,34 +484,31 @@ export default function Home() {
           font-size: 13px; font-weight: 700; text-decoration: none; transition: all 0.25s ease;
         }
         .cta-primaria {
-          background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(212, 175, 55, 0.06));
+          background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.08));
           color: var(--gold-bright);
           border: 1px solid var(--gold-primary);
         }
         .cta-primaria:hover { background: var(--gold-primary); color: #070F1F; box-shadow: 0 6px 18px rgba(212, 175, 55, 0.35); }
-        .cta-secundaria { color: var(--text-muted); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); }
-        .cta-secundaria:hover { color: var(--text-main); background: rgba(255,255,255,0.12); }
+        .cta-secundaria { color: var(--text-muted); background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); }
+        .cta-secundaria:hover { color: var(--text-main); background: rgba(255,255,255,0.14); }
 
-        /* BARRA DE CONFIANZA Y REDUCCIÓN DE RIESGO PERCIBIDO */
         .trust-bar {
           display: flex; flex-wrap: wrap; justify-content: center; gap: 15px 40px;
           padding: 15px 5%;
-          background: rgba(12, 23, 46, 0.86);
-          backdrop-filter: blur(12px);
-          border-bottom: 1px solid rgba(212, 175, 55, 0.2);
-          font-size: 13px; color: #DCE4F2;
+          background: rgba(12, 23, 46, 0.78);
+          border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+          font-size: 13px; color: #E2E8F0;
         }
         .trust-bar span { display: flex; align-items: center; gap: 8px; font-weight: 500; }
 
         .garantia-strip {
           display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px;
-          margin-top: 70px; padding-top: 50px; border-top: 1px solid rgba(212, 175, 55, 0.22);
+          margin-top: 70px; padding-top: 50px; border-top: 1px solid rgba(212, 175, 55, 0.25);
         }
         .garantia-item {
           text-align: center; padding: 24px 20px;
-          background: rgba(12, 23, 46, 0.74);
-          backdrop-filter: blur(14px);
-          border: 1px solid rgba(212, 175, 55, 0.18);
+          background: rgba(12, 23, 46, 0.68);
+          border: 1px solid rgba(212, 175, 55, 0.22);
           border-radius: 20px; transition: transform 0.3s ease, border-color 0.3s ease;
         }
         .garantia-item:hover { transform: translateY(-5px); border-color: rgba(255, 224, 51, 0.45); }
@@ -526,54 +516,48 @@ export default function Home() {
         .garantia-item h4 { margin: 0 0 10px 0; font-size: 15px; color: var(--text-main); font-weight: 700; }
         .garantia-item p { margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.5; }
 
-        /* TESTIMONIOS (Social Proof) */
         .testimonios-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 50px; }
         .testimonio-card { 
-          background: rgba(12, 23, 46, 0.8);
-          backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-          border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 24px; padding: 30px;
+          background: rgba(12, 23, 46, 0.72);
+          border: 1px solid rgba(212, 175, 55, 0.24); border-radius: 24px; padding: 30px;
           position: relative; box-shadow: 0 14px 34px rgba(0,0,0,0.3);
         }
         .testimonio-stars { color: var(--gold-bright); font-size: 16px; letter-spacing: 3px; margin-bottom: 15px; }
-        .testimonio-texto { color: #DCE4F2; font-size: 14px; line-height: 1.7; margin: 0 0 20px 0; font-style: italic; }
+        .testimonio-texto { color: #E2E8F0; font-size: 14px; line-height: 1.7; margin: 0 0 20px 0; font-style: italic; }
         .testimonio-autor { color: var(--text-main); font-size: 14px; font-weight: 700; }
         .testimonio-lugar { color: var(--gold-primary); font-size: 12px; margin-top: 4px; }
 
-        /* SUCURSALES CARD */
         .sucursal-card {
           background: var(--bg-secondary);
-          backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
           padding: 30px; border-radius: 24px;
-          border: 1px solid rgba(212, 175, 55, 0.2);
+          border: 1px solid rgba(212, 175, 55, 0.24);
           transition: transform 0.3s ease, border-color 0.3s ease;
           display: flex; flex-direction: column; justify-content: space-between;
           box-shadow: 0 14px 32px rgba(0,0,0,0.3);
         }
         .sucursal-card:hover { transform: translateY(-6px); border-color: rgba(255, 224, 51, 0.45); }
 
-        /* FORMULARIOS E INPUTS */
         .resena-form {
           max-width: 600px; margin: 30px auto 50px;
-          background: rgba(12, 23, 46, 0.85); backdrop-filter: blur(16px);
-          border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 24px; padding: 30px;
+          background: rgba(12, 23, 46, 0.78);
+          border: 1px solid rgba(212, 175, 55, 0.28); border-radius: 24px; padding: 30px;
           box-shadow: 0 20px 40px rgba(0,0,0,0.35);
         }
         .resena-textarea {
           width: 100%; box-sizing: border-box; padding: 16px; border-radius: 12px;
-          border: 1px solid rgba(255,255,255,0.14); background: rgba(7, 15, 31, 0.65); 
+          border: 1px solid rgba(255,255,255,0.16); background: rgba(7, 15, 31, 0.72); 
           color: white; font-family: inherit; font-size: 14px; resize: vertical; transition: border 0.3s ease;
         }
         .resena-textarea:focus { outline: none; border-color: var(--gold-primary); }
 
         .input-elegante {
           padding: 12px 16px; width: 100%; border-radius: 12px;
-          border: 1px solid rgba(255,255,255,0.14); background: rgba(7, 15, 31, 0.65);
+          border: 1px solid rgba(255,255,255,0.16); background: rgba(7, 15, 31, 0.72);
           color: white; margin-bottom: 12px; box-sizing: border-box; font-size: 14px;
           transition: border 0.3s ease;
         }
         .input-elegante:focus { outline: none; border-color: var(--gold-primary); }
 
-        /* BOTÓN FLOTANTE WHATSAPP */
         .whatsapp-float {
           position: fixed; bottom: 30px; right: 30px; z-index: 1200;
           background: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%;
@@ -583,10 +567,9 @@ export default function Home() {
         }
         .whatsapp-float:hover { transform: scale(1.1) rotate(-5deg); }
 
-        /* BOTÓN FLOTANTE DISEÑO 3D */
         .diseno-3d-float {
           position: fixed; bottom: 100px; right: 30px; z-index: 1200;
-          background: rgba(12, 23, 46, 0.9); backdrop-filter: blur(10px); color: var(--gold-primary); 
+          background: rgba(12, 23, 46, 0.92); color: var(--gold-primary); 
           width: 60px; height: 60px; border-radius: 50%;
           display: flex; align-items: center; justify-content: center; 
           text-decoration: none; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
@@ -599,7 +582,6 @@ export default function Home() {
           color: #070F1F; 
         }
 
-        /* BOTÓN FLOTANTE TIKTOK */
         .tiktok-float {
           position: fixed; bottom: 170px; right: 30px; z-index: 1200;
           background: #000; color: white; width: 60px; height: 60px; border-radius: 50%;
@@ -610,10 +592,9 @@ export default function Home() {
         }
         .tiktok-float:hover { transform: scale(1.1) rotate(5deg); }
 
-        /* BOTÓN FLOTANTE COMPARTIR */
         .compartir-float {
           position: fixed; bottom: 240px; right: 30px; z-index: 1200;
-          background: rgba(12, 23, 46, 0.9); backdrop-filter: blur(10px); color: var(--gold-primary);
+          background: rgba(12, 23, 46, 0.92); color: var(--gold-primary);
           width: 60px; height: 60px; border-radius: 50%;
           display: flex; align-items: center; justify-content: center;
           box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
@@ -623,11 +604,30 @@ export default function Home() {
         .compartir-float:hover { transform: scale(1.1); background: var(--gold-primary); color: #070F1F; }
 
         @media (max-width: 768px) {
-          .app-shell { background-attachment: scroll; }
+          .app-shell {
+            background-attachment: scroll;
+            background-position: center top;
+            background-size: 100% auto;
+            background-repeat: repeat-y;
+            background-image:
+              linear-gradient(180deg, rgba(7, 15, 31, 0.36) 0%, rgba(12, 23, 46, 0.32) 50%, rgba(7, 15, 31, 0.44) 100%),
+              url('/fondo-principal.jpg');
+          }
+          .producto-card,
+          .garantia-item,
+          .testimonio-card,
+          .sucursal-card,
+          .resena-form,
+          .stats-card {
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            background: rgba(12, 23, 46, 0.68);
+          }
           .hero-section { flex-direction: column; text-align: center; padding-top: 135px; }
           .hero-microtrust { justify-content: center; }
           .stats-grid { gap: 10px; }
           .producto-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+          .mascotas-duo { gap: 10px; padding: 8px; }
         }
       `}</style>
 
@@ -669,7 +669,7 @@ export default function Home() {
           )}
 
           {showLogin && (
-            <div ref={loginRef} className="login-modal-responsive" style={{ position: 'absolute', right: '5%', top: '75px', background: 'rgba(12, 23, 46, 0.96)', backdropFilter: 'blur(18px)', padding: '30px', borderRadius: '24px', width: '300px', border: '1px solid rgba(212, 175, 55, 0.3)', boxShadow: '0 20px 50px rgba(0,0,0,0.85)' }}>
+            <div ref={loginRef} className="login-modal-responsive" style={{ position: 'absolute', right: '5%', top: '75px', background: 'rgba(12, 23, 46, 0.96)', padding: '30px', borderRadius: '24px', width: '300px', border: '1px solid rgba(212, 175, 55, 0.3)', boxShadow: '0 20px 50px rgba(0,0,0,0.85)' }}>
               <h4 style={{ margin: '0 0 20px 0', textAlign: 'center', color: 'var(--text-main)', fontSize: '16px' }}>Bienvenido de nuevo ✨</h4>
               <input type="text" placeholder="Carnet / CI" value={carnet} onChange={e => setCarnet(e.target.value)} className="input-elegante" />
               <input type="password" placeholder="Contraseña" value={password} onChange={e => setPassword(e.target.value)} className="input-elegante" />
@@ -711,13 +711,13 @@ export default function Home() {
           <span className="xmas-pill">
             <span>🎁</span> Edición Navideña · Ingeniería de Interiores
           </span>
-          <span style={{ color: 'var(--gold-primary)', fontSize: '12px', letterSpacing: '3px', textTransform: 'uppercase', fontWeight: '700', display: 'block', marginBottom: '12px' }}>
+          <span style={{ color: 'var(--gold-primary)', fontSize: '12px', letterSpacing: '3px', textTransform: 'uppercase', fontWeight: '700', display: 'block', marginBottom: '12px', textShadow: '0 2px 8px rgba(0,0,0,0.7)' }}>
             Más que muebles, ingeniería de interiores
           </span>
           <h1 className="hero-title">
             MuebLess<br/>is Better.
           </h1>
-          <p style={{ color: '#DCE4F2', lineHeight: '1.8', fontSize: '1.15rem', maxWidth: '510px', margin: '20px 0 30px 0', textShadow: '0 2px 10px rgba(0,0,0,0.4)' }}>
+          <p style={{ color: '#F1F5F9', lineHeight: '1.8', fontSize: '1.15rem', maxWidth: '510px', margin: '20px 0 30px 0', textShadow: '0 2px 12px rgba(0,0,0,0.75)' }}>
             Estrena el mueble exacto que tu hogar merece estas fiestas. Acabados impecables en acero y melamina, diseño a medida y entrega garantizada.
           </p>
           <div style={{ display: 'flex', gap: '15px', flexWrap: 'wrap' }}>
@@ -729,9 +729,9 @@ export default function Home() {
             </button>
             <a href="/cotizador" className="btn-outline">Cotizar a Medida ✨</a>
           </div>
-          <div className="hero-microtrust" style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', marginTop: '24px' }}>
-            <span style={{ fontSize: '13px', color: '#DCE4F2', display: 'flex', alignItems: 'center', gap: '6px' }}>✔️ Cotización sin compromiso</span>
-            <span style={{ fontSize: '13px', color: '#DCE4F2', display: 'flex', alignItems: 'center', gap: '6px' }}>✔️ Atención inmediata</span>
+          <div className="hero-microtrust" style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', marginTop: '24px', textShadow: '0 2px 8px rgba(0,0,0,0.75)' }}>
+            <span style={{ fontSize: '13px', color: '#F1F5F9', display: 'flex', alignItems: 'center', gap: '6px' }}>✔️ Cotización sin compromiso</span>
+            <span style={{ fontSize: '13px', color: '#F1F5F9', display: 'flex', alignItems: 'center', gap: '6px' }}>✔️ Atención inmediata</span>
             <span style={{ fontSize: '13px', color: 'var(--gold-bright)', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: '600' }}>⭐ +1,000 hogares equipados</span>
           </div>
           
@@ -745,27 +745,39 @@ export default function Home() {
           </div>
         </div>
 
-        <div style={{ textAlign: 'center', flex: '1', display: 'flex', justifyContent: 'center' }}>
-          <div className="mascota-frame">
-            <span className="xmas-sparkle" style={{ top: '14px', left: '22px', fontSize: '20px', animationDelay: '0s' }}>✦</span>
-            <span className="xmas-sparkle" style={{ top: '28px', right: '24px', fontSize: '16px', animationDelay: '1.1s' }}>❄</span>
-            <span className="xmas-sparkle" style={{ bottom: '20px', left: '28px', fontSize: '16px', animationDelay: '0.6s' }}>✦</span>
-            <span className="xmas-sparkle" style={{ bottom: '16px', right: '26px', fontSize: '20px', animationDelay: '1.7s' }}>✦</span>
-            <img
-              src="/mascota-navidad.png"
-              alt="Mascota Navideña MuebLess is Better"
-              className="mascota-img mascota-float"
-              style={{ width: '100%', maxWidth: '450px', objectFit: 'contain' }}
-            />
+        <div style={{ textAlign: 'center', flex: '1.15', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+          <div className="mascotas-duo">
+            <span className="xmas-sparkle" style={{ top: '4px', left: '12px', fontSize: '20px', animationDelay: '0s' }}>✦</span>
+            <span className="xmas-sparkle" style={{ top: '12px', right: '14px', fontSize: '16px', animationDelay: '1.1s' }}>❄</span>
+            <span className="xmas-sparkle" style={{ bottom: '10px', left: '20px', fontSize: '16px', animationDelay: '0.6s' }}>✦</span>
+            <span className="xmas-sparkle" style={{ bottom: '6px', right: '18px', fontSize: '20px', animationDelay: '1.7s' }}>✦</span>
+
+            <div className="mascota-card-item">
+              <img
+                src="/mascota-navidad.png"
+                alt="Mascota Navideña MuebLess is Better"
+                className="mascota-float mascota-transparente"
+                style={{ width: '100%', maxWidth: '290px', objectFit: 'contain' }}
+              />
+            </div>
+
+            <div className="mascota-card-item">
+              <img
+                src="/mascota-mujer.png"
+                alt="Mascota Femenina Navideña MuebLess is Better"
+                className="mascota-float-alt mascota-transparente"
+                style={{ width: '100%', maxWidth: '300px', objectFit: 'contain' }}
+              />
+            </div>
           </div>
         </div>
       </div>
 
       {/* PROMOCIONES */}
       {configPortada && configPortada.activa && (
-        <section id="promociones" style={{ padding: '60px 5%', textAlign: 'center', background: 'rgba(12, 23, 46, 0.55)', backdropFilter: 'blur(8px)', borderTop: '1px solid rgba(212, 175, 55, 0.18)' }}>
+        <section id="promociones" style={{ padding: '60px 5%', textAlign: 'center', background: 'rgba(12, 23, 46, 0.45)', borderTop: '1px solid rgba(212, 175, 55, 0.18)' }}>
           <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
-            <h2 style={{ fontSize: '2rem', color: 'var(--text-main)', marginBottom: '40px', fontWeight: '800' }}>🎄 Oportunidades <span style={{ color: 'var(--gold-primary)' }}>Exclusivas</span></h2>
+            <h2 style={{ fontSize: '2rem', color: 'var(--text-main)', marginBottom: '40px', fontWeight: '800', textShadow: '0 2px 10px rgba(0,0,0,0.7)' }}>🎄 Oportunidades <span style={{ color: 'var(--gold-primary)' }}>Exclusivas</span></h2>
             <a href={configPortada.link_destino} style={{ display: 'inline-block', borderRadius: '24px', overflow: 'hidden', boxShadow: '0 20px 50px rgba(0,0,0,0.55)', transition: 'transform 0.3s ease' }} className="promo-banner-hover">
               <img src={configPortada.imagen_url} alt="Banner Promocional" style={{ width: '100%', maxWidth: '1000px', display: 'block' }} />
             </a>
@@ -777,10 +789,10 @@ export default function Home() {
 
       {/* PRODUCTOS DESTACADOS */}
       <div id="productos" className="section-padding">
-        <div style={{ textAlign: 'center', marginBottom: '60px' }}>
+        <div style={{ textAlign: 'center', marginBottom: '60px', textShadow: '0 2px 10px rgba(0,0,0,0.7)' }}>
           <span style={{ color: 'var(--gold-primary)', fontSize: '12px', letterSpacing: '2px', textTransform: 'uppercase', fontWeight: '700' }}>Catálogo Navideño</span>
           <h2 style={{ fontSize: '2.5rem', color: 'var(--text-main)', marginTop: '10px' }}>Selección <span style={{ color: 'var(--gold-primary)' }}>Destacada</span> ✨</h2>
-          <p style={{ color: '#DCE4F2', fontSize: '15px', maxWidth: '600px', margin: '15px auto 0' }}>Piezas diseñadas para transformar la estética de tu hogar con máxima funcionalidad en estas fiestas.</p>
+          <p style={{ color: '#F1F5F9', fontSize: '15px', maxWidth: '600px', margin: '15px auto 0' }}>Piezas diseñadas para transformar la estética de tu hogar con máxima funcionalidad en estas fiestas.</p>
         </div>
         
         <div className="producto-grid">
@@ -840,11 +852,11 @@ export default function Home() {
 
       {/* RESEÑAS Y SOCIAL PROOF */}
       <div className="section-padding">
-        <div style={{ textAlign: 'center', marginBottom: '40px' }}>
+        <div style={{ textAlign: 'center', marginBottom: '40px', textShadow: '0 2px 10px rgba(0,0,0,0.7)' }}>
           <span style={{ color: 'var(--gold-primary)', fontSize: '12px', letterSpacing: '2px', textTransform: 'uppercase', fontWeight: '700' }}>Testimonios</span>
           <h2 style={{ fontSize: '2.5rem', color: 'var(--text-main)', marginTop: '10px' }}>Experiencias reales</h2>
           {!usuario && (
-            <p style={{ color: '#DCE4F2', fontSize: '15px', marginTop: '15px' }}>
+            <p style={{ color: '#F1F5F9', fontSize: '15px', marginTop: '15px' }}>
               Nos encanta escuchar a nuestra comunidad. Inicia sesión para compartir tu experiencia.
             </p>
           )}
@@ -932,9 +944,9 @@ export default function Home() {
 
       {/* SUCURSALES (Diseño Limpio) */}
       <div id="ubicacion" className="section-padding">
-        <div style={{ textAlign: 'center', marginBottom: '50px' }}>
+        <div style={{ textAlign: 'center', marginBottom: '50px', textShadow: '0 2px 10px rgba(0,0,0,0.7)' }}>
           <h2 style={{ fontSize: '2.5rem', color: 'var(--text-main)' }}>Nuestras <span style={{ color: 'var(--gold-primary)' }}>Sucursales</span></h2>
-          <p style={{ color: '#DCE4F2', marginTop: '10px' }}>Encuentra el punto MuebLess is Better más cercano a ti o comparte nuestra ubicación.</p>
+          <p style={{ color: '#F1F5F9', marginTop: '10px' }}>Encuentra el punto MuebLess is Better más cercano a ti o comparte nuestra ubicación.</p>
         </div>
         
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '25px' }}>
@@ -963,7 +975,7 @@ export default function Home() {
         </div>
 
         {/* COMPARTIR DIRECCIÓN O REFERENCIA PERSONALIZADA */}
-        <div style={{ background: 'rgba(12, 23, 46, 0.85)', backdropFilter: 'blur(16px)', padding: '30px', borderRadius: '24px', border: '1px solid rgba(212, 175, 55, 0.3)', maxWidth: '700px', margin: '50px auto 0', textAlign: 'center', boxShadow: '0 18px 40px rgba(0,0,0,0.35)' }}>
+        <div style={{ background: 'rgba(12, 23, 46, 0.78)', padding: '30px', borderRadius: '24px', border: '1px solid rgba(212, 175, 55, 0.3)', maxWidth: '700px', margin: '50px auto 0', textAlign: 'center', boxShadow: '0 18px 40px rgba(0,0,0,0.35)' }}>
           <h4 style={{ color: 'var(--text-main)', margin: '0 0 10px 0', fontSize: '1.2rem' }}>¿Deseas compartir una dirección o referencia propia?</h4>
           <p style={{ fontSize: '14px', color: 'var(--text-muted)', marginBottom: '20px' }}>Escribe tu ubicación exacta para envíos, entregas o proyectos y envíala directamente por WhatsApp:</p>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
@@ -990,7 +1002,7 @@ export default function Home() {
       </div>
 
       {/* FOOTER PREMIUM */}
-      <footer style={{ padding: '60px 5%', textAlign: 'center', background: 'rgba(7, 15, 31, 0.9)', backdropFilter: 'blur(16px)', borderTop: '2px solid rgba(212, 175, 55, 0.28)' }}>
+      <footer style={{ padding: '60px 5%', textAlign: 'center', background: 'rgba(7, 15, 31, 0.88)', borderTop: '2px solid rgba(212, 175, 55, 0.28)' }}>
         <h2 style={{ color: 'var(--text-main)', margin: '0 0 10px 0', fontSize: '1.5rem', letterSpacing: '-0.5px' }}>
           MuebLess <span style={{ color: 'var(--gold-primary)', fontWeight: '400' }}>is Better</span> 🎄
         </h2>
