@@ -160,7 +160,7 @@ export default function Home() {
   const handleCompartir = async () => {
     const shareData = {
       title: 'MuebLess is Better',
-      text: 'Mira estos muebles increíbles 🔥',
+      text: 'Mira estos muebles increíbles 🎄✨',
       url: typeof window !== 'undefined' ? window.location.origin : '',
     }
     // navigator.share abre el selector nativo del celular (WhatsApp, TikTok,
@@ -260,8 +260,8 @@ export default function Home() {
   ]
 
   const productosDestacados = [
-    { nombre: 'Ropero Skan', descripcion: 'Diseño cómodo y elegante para sala moderna.', precio: 'Bs. 1250', imagen: '/productos/ropero-skan.jpg', badge: 'Más vendido' },
-    { nombre: 'Esquinero para living', descripcion: 'Mueble de acero con acabado elegante para tu sala de estar.', precio: 'Bs. 530', imagen: '/productos/esquinero.jpg' },
+    { nombre: 'Ropero Skan', descripcion: 'Diseño cómodo y elegante para sala moderna.', precio: 'Bs. 1250', imagen: '/productos/ropero-skan.jpg', badge: '🎄 Más vendido · Navidad' },
+    { nombre: 'Esquinero para living', descripcion: 'Mueble de acero con acabado elegante para tu sala de estar.', precio: 'Bs. 530', imagen: '/productos/esquinero.jpg', badge: '✨ Ideal para regalo' },
     { nombre: 'Recibidor para sala', descripcion: 'Mueble ideal para tu sala', precio: 'Bs. 990', imagen: '/productos/recibidor.jpg' },
   ] satisfies ProductoDestacado[]
 
@@ -270,26 +270,83 @@ export default function Home() {
   return (
     <div className="app-shell">
       <style>{`
-        /* PALETA DE COLORES Y VARIABLES */
+        /* PALETA NEUROMARKETING NAVIDEÑO (CONFORT + DESEO + CONFIANZA) */
         :root {
-          --bg-primary: #081021;     /* Azul oscuro profundo */
-          --bg-secondary: #0D1831;   /* Azul oscuro tarjetas */
-          --bg-glass: rgba(13, 24, 49, 0.7);
-          --gold-primary: #D4AF37;   /* Dorado elegante */
-          --gold-bright: #FFDF00;    /* Dorado brillante para CTAs */
-          --text-main: #FFFFFF;      /* Blanco limpio */
-          --text-muted: #A0ABC0;     /* Gris azulado para textos secundarios */
+          --bg-primary: #070F1F;           /* Azul noche profundo: autoridad y calma */
+          --bg-secondary: rgba(12, 23, 46, 0.78); /* Cristal translúcido para dejar respirar el fondo */
+          --bg-card-solid: #0C172E;
+          --gold-primary: #D4AF37;         /* Dorado lujo: valor percibido */
+          --gold-bright: #FFE033;          /* Dorado cálido: activador de atención */
+          --xmas-crimson: #C92A3E;         /* Rojo festivo emocional */
+          --xmas-pine: #1B6B4E;            /* Verde pino armónico */
+          --text-main: #FFFFFF;            /* Máximo contraste */
+          --text-muted: #B8C4DA;           /* Legibilidad descansada */
         }
 
         @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes twinkle {
+          0%, 100% { opacity: 0.35; transform: translateY(0px) scale(0.95); }
+          50% { opacity: 1; transform: translateY(-6px) scale(1.18); }
+        }
+        @keyframes ctaShimmer {
+          0% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+          100% { background-position: 0% 50%; }
+        }
         
-        .mascota-float { animation: float 4s ease-in-out infinite; drop-shadow(0 20px 30px rgba(0,0,0,0.5)); }
+        .mascota-float {
+          animation: float 4s ease-in-out infinite;
+          filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 28px rgba(255, 224, 51, 0.22));
+        }
+
+        .mascota-frame {
+          position: relative;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: 22px;
+          border-radius: 36px;
+          background: radial-gradient(circle at 50% 48%, rgba(255, 224, 51, 0.16), rgba(201, 42, 62, 0.11) 54%, rgba(7, 15, 31, 0.45) 82%);
+          border: 1px solid rgba(212, 175, 55, 0.32);
+          backdrop-filter: blur(8px);
+          -webkit-backdrop-filter: blur(8px);
+          box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45), inset 0 0 36px rgba(255, 255, 255, 0.04);
+        }
+
+        .xmas-sparkle {
+          position: absolute;
+          color: var(--gold-bright);
+          pointer-events: none;
+          animation: twinkle 3.2s ease-in-out infinite;
+          text-shadow: 0 0 14px rgba(255, 224, 51, 0.8);
+        }
+
+        .xmas-ribbon-banner {
+          background: linear-gradient(90deg, rgba(152, 23, 40, 0.92), rgba(12, 23, 46, 0.92) 50%, rgba(21, 84, 61, 0.92));
+          backdrop-filter: blur(10px);
+          border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+          padding: 9px 5%;
+          text-align: center;
+          font-size: 12.5px;
+          font-weight: 600;
+          letter-spacing: 0.4px;
+          color: #FFF9EB;
+        }
         
+        /* FONDO PRINCIPAL SEMITRANSPARENTE CON VELO DE LEGIBILIDAD (NEUROMARKETING VISUAL) */
         .app-shell { 
           min-height: 100vh; 
           font-family: "Inter", system-ui, sans-serif; 
-          background: var(--bg-primary); 
+          background-color: var(--bg-primary);
+          background-image:
+              radial-gradient(circle at 50% 42%, rgba(7, 15, 31, 0.58) 0%, rgba(7, 15, 31, 0.44) 58%, rgba(7, 15, 31, 0.34) 100%),
+              linear-gradient(180deg, rgba(7, 15, 31, 0.48) 0%, rgba(12, 23, 46, 0.42) 50%, rgba(7, 15, 31, 0.56) 100%),
+              url('/fondo-principal.jpg');
+          background-size: cover;
+          background-position: center top;
+          background-attachment: fixed;
+          background-repeat: no-repeat;
           color: var(--text-main); 
           scroll-behavior: smooth;
         }
@@ -297,10 +354,12 @@ export default function Home() {
         /* NAVBAR PREMIUM */
         .top-nav {
           display: flex; justify-content: space-between; align-items: center;
-          padding: 15px 5%; background: rgba(8, 16, 33, 0.85);
-          backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+          padding: 15px 5%; background: rgba(7, 15, 31, 0.84);
+          backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
           position: fixed; top: 0; width: 100%;
-          z-index: 1000; border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+          z-index: 1000;
+          border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+          box-shadow: 0 6px 28px rgba(0, 0, 0, 0.35);
           box-sizing: border-box; transition: all 0.3s ease;
         }
 
@@ -317,141 +376,198 @@ export default function Home() {
           .nav-links-container {
             display: ${menuAbierto ? 'flex' : 'none'};
             flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%;
-            background: var(--bg-secondary); padding: 25px; 
+            background: rgba(12, 23, 46, 0.96); backdrop-filter: blur(16px); padding: 25px; 
             border-bottom: 2px solid var(--gold-primary);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.6); z-index: 1001;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.65); z-index: 1001;
           }
           .hamburger { display: block; }
           .nav-login-desktop { display: flex; align-items: center; }
           .login-modal-responsive { right: 5% !important; top: 70px !important; width: 90% !important; max-width: 320px; }
         }
 
-        /* HERO SECTION */
+        /* HERO SECTION (ZONA DE PRIMERA IMPRESIÓN 3 SEGUNDOS) */
         .hero-section {
           display: flex; align-items: center; justify-content: space-between;
-          padding: 160px 5% 80px; max-width: 1400px; margin: 0 auto;
+          padding: 145px 5% 80px; max-width: 1400px; margin: 0 auto;
           min-height: 85vh; gap: 40px; box-sizing: border-box;
           animation: fadeIn 0.8s ease-out;
         }
 
         .hero-title {
           font-size: clamp(3.2rem, 7vw, 5.5rem); font-weight: 800; line-height: 1.05; margin: 0;
-          background: linear-gradient(135deg, var(--text-main), var(--gold-primary));
+          background: linear-gradient(135deg, #FFFFFF 0%, #FFF0A6 48%, var(--gold-primary) 100%);
           -webkit-background-clip: text; -webkit-text-fill-color: transparent;
           letter-spacing: -1px;
+          filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.35));
         }
 
-        /* BOTONES */
+        .xmas-pill {
+          display: inline-flex; align-items: center; gap: 8px;
+          background: linear-gradient(135deg, rgba(201, 42, 62, 0.32), rgba(27, 107, 78, 0.28));
+          backdrop-filter: blur(10px);
+          border: 1px solid rgba(212, 175, 55, 0.5);
+          color: #FFF0A6;
+          padding: 7px 16px;
+          border-radius: 999px;
+          font-size: 11.5px;
+          font-weight: 700;
+          letter-spacing: 1.1px;
+          text-transform: uppercase;
+          margin-bottom: 14px;
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        /* BOTONES DE ALTA CONVERSIÓN */
         .btn-gold {
-          background: linear-gradient(135deg, var(--gold-bright), var(--gold-primary)); 
-          color: var(--bg-primary); border: none; padding: 14px 32px; 
-          border-radius: 50px; font-weight: 700; cursor: pointer; 
+          background: linear-gradient(135deg, #FFE64D, #D4AF37, #FFE033);
+          background-size: 200% 200%;
+          animation: ctaShimmer 4s ease infinite;
+          color: #070F1F; border: none; padding: 15px 34px; 
+          border-radius: 50px; font-weight: 800; cursor: pointer; 
           text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
           transition: transform 0.3s ease, box-shadow 0.3s ease;
-          box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+          box-shadow: 0 10px 26px rgba(212, 175, 55, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.25) inset;
         }
-        .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 15px 25px rgba(212, 175, 55, 0.4); }
+        .btn-gold:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 16px 32px rgba(255, 224, 51, 0.48); }
 
         .btn-outline {
-          border: 1px solid var(--gold-primary); color: var(--gold-primary); 
-          padding: 13px 32px; border-radius: 50px; text-decoration: none; font-weight: 600;
-          transition: all 0.3s ease; background: rgba(212, 175, 55, 0.05);
+          border: 1.5px solid rgba(212, 175, 55, 0.75); color: #FFF0A6; 
+          padding: 14px 32px; border-radius: 50px; text-decoration: none; font-weight: 600;
+          transition: all 0.3s ease; background: rgba(12, 23, 46, 0.65);
+          backdrop-filter: blur(10px);
         }
-        .btn-outline:hover { background: rgba(212, 175, 55, 0.15); }
+        .btn-outline:hover { background: rgba(201, 42, 62, 0.25); border-color: var(--gold-bright); color: #FFFFFF; transform: translateY(-2px); }
 
-        /* ESTADÍSTICAS */
-        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 50px; }
+        /* ESTADÍSTICAS DE AUTORIDAD Y PRUEBA SOCIAL */
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 42px; }
         .stats-card { 
-          background: rgba(255,255,255,0.02); padding: 20px; border-radius: 20px; 
-          text-align: center; border: 1px solid rgba(255,255,255,0.05);
-          backdrop-filter: blur(10px); transition: transform 0.3s ease;
+          background: linear-gradient(160deg, rgba(12, 23, 46, 0.82), rgba(201, 42, 62, 0.10));
+          padding: 20px; border-radius: 20px; 
+          text-align: center; border: 1px solid rgba(212, 175, 55, 0.24);
+          backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+          transition: transform 0.3s ease, border-color 0.3s ease;
+          box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
         }
-        .stats-card:hover { transform: translateY(-5px); background: rgba(255,255,255,0.04); }
+        .stats-card:hover { transform: translateY(-5px); border-color: rgba(255, 224, 51, 0.55); }
 
-        /* SECCIONES Y GRID MINIMALISTA */
+        /* SECCIONES Y GRID CON GLASSMORPHISM */
         .section-padding { padding: 100px 5%; max-width: 1400px; margin: 0 auto; }
-        .divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent); margin: 0 5%; }
+        .divider {
+          height: 2px;
+          background: linear-gradient(90deg, transparent, rgba(201, 42, 62, 0.55), rgba(212, 175, 55, 0.75), rgba(27, 107, 78, 0.55), transparent);
+          margin: 0 5%;
+        }
 
         .producto-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 50px; }
         .producto-card { 
-          background: var(--bg-secondary); border-radius: 24px; overflow: hidden; 
-          border: 1px solid rgba(255,255,255,0.03);
-          transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease; 
+          background: var(--bg-secondary);
+          backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+          border-radius: 24px; overflow: hidden; 
+          border: 1px solid rgba(212, 175, 55, 0.22);
+          transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.3s ease; 
           position: relative;
+          box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
         }
         .producto-card:hover { 
           transform: translateY(-10px); 
-          box-shadow: 0 25px 50px rgba(0,0,0,0.5); 
-          border-color: rgba(212, 175, 55, 0.2);
+          box-shadow: 0 28px 55px rgba(0,0,0,0.55), 0 0 28px rgba(201, 42, 62, 0.28); 
+          border-color: rgba(255, 224, 51, 0.55);
         }
         .producto-card img { width: 100%; height: 240px; object-fit: cover; transition: transform 0.5s ease; }
         .producto-card:hover img { transform: scale(1.05); }
 
         .producto-badge {
           position: absolute; top: 16px; left: 16px; 
-          background: var(--gold-primary); color: var(--bg-primary); 
+          background: linear-gradient(135deg, #D92B3A, #961622); color: #FFFFFF; 
+          border: 1px solid rgba(255, 224, 51, 0.65);
           font-size: 11px; font-weight: 800; padding: 6px 14px; border-radius: 30px;
-          letter-spacing: 0.5px; text-transform: uppercase; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+          letter-spacing: 0.4px; box-shadow: 0 6px 16px rgba(0,0,0,0.45);
           z-index: 2;
         }
         
         .producto-cta-row { display: flex; gap: 12px; margin-top: 20px; }
         .producto-cta-row a { 
           flex: 1; text-align: center; padding: 12px 10px; border-radius: 12px; 
-          font-size: 13px; font-weight: 600; text-decoration: none; transition: all 0.2s ease;
+          font-size: 13px; font-weight: 700; text-decoration: none; transition: all 0.25s ease;
         }
-        .cta-primaria { background: var(--bg-primary); color: var(--gold-primary); border: 1px solid var(--gold-primary); }
-        .cta-primaria:hover { background: var(--gold-primary); color: var(--bg-primary); }
-        .cta-secundaria { color: var(--text-muted); background: rgba(255,255,255,0.03); }
-        .cta-secundaria:hover { color: var(--text-main); background: rgba(255,255,255,0.08); }
+        .cta-primaria {
+          background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(212, 175, 55, 0.06));
+          color: var(--gold-bright);
+          border: 1px solid var(--gold-primary);
+        }
+        .cta-primaria:hover { background: var(--gold-primary); color: #070F1F; box-shadow: 0 6px 18px rgba(212, 175, 55, 0.35); }
+        .cta-secundaria { color: var(--text-muted); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); }
+        .cta-secundaria:hover { color: var(--text-main); background: rgba(255,255,255,0.12); }
 
-        /* BARRA DE CONFIANZA Y GARANTÍAS */
+        /* BARRA DE CONFIANZA Y REDUCCIÓN DE RIESGO PERCIBIDO */
         .trust-bar {
           display: flex; flex-wrap: wrap; justify-content: center; gap: 15px 40px;
-          padding: 16px 5%; background: var(--bg-secondary);
-          border-bottom: 1px solid rgba(255, 255, 255, 0.02);
-          font-size: 13px; color: var(--text-muted);
+          padding: 15px 5%;
+          background: rgba(12, 23, 46, 0.86);
+          backdrop-filter: blur(12px);
+          border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+          font-size: 13px; color: #DCE4F2;
         }
         .trust-bar span { display: flex; align-items: center; gap: 8px; font-weight: 500; }
 
         .garantia-strip {
-          display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px;
-          margin-top: 70px; padding-top: 50px; border-top: 1px solid rgba(255,255,255,0.05);
+          display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px;
+          margin-top: 70px; padding-top: 50px; border-top: 1px solid rgba(212, 175, 55, 0.22);
         }
-        .garantia-item { text-align: center; padding: 20px; background: rgba(255,255,255,0.01); border-radius: 20px; transition: transform 0.3s ease; }
-        .garantia-item:hover { transform: translateY(-5px); background: rgba(255,255,255,0.03); }
+        .garantia-item {
+          text-align: center; padding: 24px 20px;
+          background: rgba(12, 23, 46, 0.74);
+          backdrop-filter: blur(14px);
+          border: 1px solid rgba(212, 175, 55, 0.18);
+          border-radius: 20px; transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .garantia-item:hover { transform: translateY(-5px); border-color: rgba(255, 224, 51, 0.45); }
         .garantia-item .icono { font-size: 32px; margin-bottom: 15px; display: inline-block; }
-        .garantia-item h4 { margin: 0 0 10px 0; font-size: 15px; color: var(--text-main); font-weight: 600; }
+        .garantia-item h4 { margin: 0 0 10px 0; font-size: 15px; color: var(--text-main); font-weight: 700; }
         .garantia-item p { margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.5; }
 
         /* TESTIMONIOS (Social Proof) */
         .testimonios-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 50px; }
         .testimonio-card { 
-          background: linear-gradient(145deg, var(--bg-secondary), var(--bg-primary));
-          border: 1px solid rgba(255,255,255,0.04); border-radius: 24px; padding: 30px;
-          position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+          background: rgba(12, 23, 46, 0.8);
+          backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+          border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 24px; padding: 30px;
+          position: relative; box-shadow: 0 14px 34px rgba(0,0,0,0.3);
         }
         .testimonio-stars { color: var(--gold-bright); font-size: 16px; letter-spacing: 3px; margin-bottom: 15px; }
-        .testimonio-texto { color: var(--text-muted); font-size: 14px; line-height: 1.7; margin: 0 0 20px 0; font-style: italic; }
+        .testimonio-texto { color: #DCE4F2; font-size: 14px; line-height: 1.7; margin: 0 0 20px 0; font-style: italic; }
         .testimonio-autor { color: var(--text-main); font-size: 14px; font-weight: 700; }
         .testimonio-lugar { color: var(--gold-primary); font-size: 12px; margin-top: 4px; }
 
+        /* SUCURSALES CARD */
+        .sucursal-card {
+          background: var(--bg-secondary);
+          backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+          padding: 30px; border-radius: 24px;
+          border: 1px solid rgba(212, 175, 55, 0.2);
+          transition: transform 0.3s ease, border-color 0.3s ease;
+          display: flex; flex-direction: column; justify-content: space-between;
+          box-shadow: 0 14px 32px rgba(0,0,0,0.3);
+        }
+        .sucursal-card:hover { transform: translateY(-6px); border-color: rgba(255, 224, 51, 0.45); }
+
         /* FORMULARIOS E INPUTS */
         .resena-form {
-          max-width: 600px; margin: 30px auto 50px; background: var(--bg-secondary);
-          border: 1px solid rgba(255,255,255,0.05); border-radius: 24px; padding: 30px;
-          box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+          max-width: 600px; margin: 30px auto 50px;
+          background: rgba(12, 23, 46, 0.85); backdrop-filter: blur(16px);
+          border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 24px; padding: 30px;
+          box-shadow: 0 20px 40px rgba(0,0,0,0.35);
         }
         .resena-textarea {
           width: 100%; box-sizing: border-box; padding: 16px; border-radius: 12px;
-          border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); 
+          border: 1px solid rgba(255,255,255,0.14); background: rgba(7, 15, 31, 0.65); 
           color: white; font-family: inherit; font-size: 14px; resize: vertical; transition: border 0.3s ease;
         }
         .resena-textarea:focus { outline: none; border-color: var(--gold-primary); }
 
         .input-elegante {
           padding: 12px 16px; width: 100%; border-radius: 12px;
-          border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.3);
+          border: 1px solid rgba(255,255,255,0.14); background: rgba(7, 15, 31, 0.65);
           color: white; margin-bottom: 12px; box-sizing: border-box; font-size: 14px;
           transition: border 0.3s ease;
         }
@@ -462,7 +578,7 @@ export default function Home() {
           position: fixed; bottom: 30px; right: 30px; z-index: 1200;
           background: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%;
           display: flex; align-items: center; justify-content: center; font-size: 30px;
-          text-decoration: none; box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+          text-decoration: none; box-shadow: 0 10px 30px rgba(37, 211, 102, 0.45);
           transition: transform 0.3s ease;
         }
         .whatsapp-float:hover { transform: scale(1.1) rotate(-5deg); }
@@ -470,17 +586,17 @@ export default function Home() {
         /* BOTÓN FLOTANTE DISEÑO 3D */
         .diseno-3d-float {
           position: fixed; bottom: 100px; right: 30px; z-index: 1200;
-          background: var(--bg-secondary); color: var(--gold-primary); 
+          background: rgba(12, 23, 46, 0.9); backdrop-filter: blur(10px); color: var(--gold-primary); 
           width: 60px; height: 60px; border-radius: 50%;
           display: flex; align-items: center; justify-content: center; 
-          text-decoration: none; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+          text-decoration: none; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
           border: 1px solid var(--gold-primary);
           transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
         }
         .diseno-3d-float:hover { 
           transform: scale(1.1); 
           background: var(--gold-primary); 
-          color: var(--bg-primary); 
+          color: #070F1F; 
         }
 
         /* BOTÓN FLOTANTE TIKTOK */
@@ -488,8 +604,8 @@ export default function Home() {
           position: fixed; bottom: 170px; right: 30px; z-index: 1200;
           background: #000; color: white; width: 60px; height: 60px; border-radius: 50%;
           display: flex; align-items: center; justify-content: center;
-          text-decoration: none; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-          border: 1px solid rgba(255,255,255,0.1);
+          text-decoration: none; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+          border: 1px solid rgba(255,255,255,0.15);
           transition: transform 0.3s ease;
         }
         .tiktok-float:hover { transform: scale(1.1) rotate(5deg); }
@@ -497,17 +613,18 @@ export default function Home() {
         /* BOTÓN FLOTANTE COMPARTIR */
         .compartir-float {
           position: fixed; bottom: 240px; right: 30px; z-index: 1200;
-          background: var(--bg-secondary); color: var(--gold-primary);
+          background: rgba(12, 23, 46, 0.9); backdrop-filter: blur(10px); color: var(--gold-primary);
           width: 60px; height: 60px; border-radius: 50%;
           display: flex; align-items: center; justify-content: center;
-          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
           border: 1px solid var(--gold-primary);
           cursor: pointer; transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
         }
-        .compartir-float:hover { transform: scale(1.1); background: var(--gold-primary); color: var(--bg-primary); }
+        .compartir-float:hover { transform: scale(1.1); background: var(--gold-primary); color: #070F1F; }
 
         @media (max-width: 768px) {
-          .hero-section { flex-direction: column; text-align: center; padding-top: 120px; }
+          .app-shell { background-attachment: scroll; }
+          .hero-section { flex-direction: column; text-align: center; padding-top: 135px; }
           .hero-microtrust { justify-content: center; }
           .stats-grid { gap: 10px; }
           .producto-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
@@ -517,9 +634,9 @@ export default function Home() {
       {/* NAVBAR */}
       <nav className="top-nav">
         <div className="brand" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <img src="/logo.jpg" alt="Logo" style={{ width: '40px', height: '40px', borderRadius: '10px' }} />
+          <img src="/logo.jpg" alt="Logo" style={{ width: '40px', height: '40px', borderRadius: '10px', border: '1px solid rgba(212, 175, 55, 0.5)' }} />
           <span style={{ fontWeight: '800', color: 'var(--text-main)', fontSize: '18px', letterSpacing: '-0.5px' }}>
-            MuebLess <span style={{ color: 'var(--gold-primary)', fontWeight: '400' }}>is Better</span>
+            MuebLess <span style={{ color: 'var(--gold-primary)', fontWeight: '400' }}>is Better</span> <span title="Edición Navideña" style={{ fontSize: '15px' }}>🎄</span>
           </span>
         </div>
 
@@ -545,15 +662,15 @@ export default function Home() {
                   {tipoUsuario === 'personal' ? usuario.usuario : (usuario.nombre || 'Usuario')}
                 </span>
               </div>
-              <button onClick={handleCerrarSesion} style={{ background: 'rgba(255, 107, 107, 0.1)', border: '1px solid #ff6b6b', color: '#ff6b6b', padding: '8px 16px', borderRadius: '50px', cursor: 'pointer', fontSize: '12px', fontWeight: '600', transition: 'all 0.3s ease' }}>Salir</button>
+              <button onClick={handleCerrarSesion} style={{ background: 'rgba(255, 107, 107, 0.12)', border: '1px solid #ff6b6b', color: '#ff6b6b', padding: '8px 16px', borderRadius: '50px', cursor: 'pointer', fontSize: '12px', fontWeight: '600', transition: 'all 0.3s ease' }}>Salir</button>
             </div>
           ) : (
             <button onClick={() => { setShowLogin(!showLogin); setMenuAbierto(false); }} className="btn-gold" style={{ padding: '10px 24px', fontSize: '14px' }}>Acceder</button>
           )}
 
           {showLogin && (
-            <div ref={loginRef} className="login-modal-responsive" style={{ position: 'absolute', right: '5%', top: '75px', background: 'var(--bg-secondary)', padding: '30px', borderRadius: '24px', width: '300px', border: '1px solid rgba(255,255,255,0.05)', boxShadow: '0 20px 50px rgba(0,0,0,0.8)' }}>
-              <h4 style={{ margin: '0 0 20px 0', textAlign: 'center', color: 'var(--text-main)', fontSize: '16px' }}>Bienvenido de nuevo</h4>
+            <div ref={loginRef} className="login-modal-responsive" style={{ position: 'absolute', right: '5%', top: '75px', background: 'rgba(12, 23, 46, 0.96)', backdropFilter: 'blur(18px)', padding: '30px', borderRadius: '24px', width: '300px', border: '1px solid rgba(212, 175, 55, 0.3)', boxShadow: '0 20px 50px rgba(0,0,0,0.85)' }}>
+              <h4 style={{ margin: '0 0 20px 0', textAlign: 'center', color: 'var(--text-main)', fontSize: '16px' }}>Bienvenido de nuevo ✨</h4>
               <input type="text" placeholder="Carnet / CI" value={carnet} onChange={e => setCarnet(e.target.value)} className="input-elegante" />
               <input type="password" placeholder="Contraseña" value={password} onChange={e => setPassword(e.target.value)} className="input-elegante" />
               {error && <p style={{color: '#ff6b6b', fontSize: '13px', margin: '0 0 12px 0', textAlign: 'center'}}>{error}</p>}
@@ -575,44 +692,53 @@ export default function Home() {
         </button>
       </nav>
 
-      {/* BARRA DE CONFIANZA */}
-      <div className="trust-bar" style={{ marginTop: '70px' }}>
-        <span>💎 Calidad Premium Minimalista</span>
-        <span>🚚 Envío a 5 sucursales en Bolivia</span>
-        <span>🛡️ Respaldo directo de fábrica</span>
-        <span>💳 Facilidades de pago seguras</span>
+      {/* CINTA NAVIDEÑA + BARRA DE CONFIANZA */}
+      <div style={{ marginTop: '70px' }}>
+        <div className="xmas-ribbon-banner">
+          🎄✨ Especial de Navidad: Renueva tu hogar con muebles de ingeniería a medida y entrega garantizada en toda Bolivia ✨🎁
+        </div>
+        <div className="trust-bar">
+          <span>💎 Calidad Premium Minimalista</span>
+          <span>🚚 Envío a 5 sucursales en Bolivia</span>
+          <span>🛡️ Respaldo directo de fábrica</span>
+          <span>💳 Facilidades de pago seguras</span>
+        </div>
       </div>
 
       {/* HERO SECTION */}
       <div className="hero-section">
         <div className="hero-text">
-          <span style={{ color: 'var(--gold-primary)', fontSize: '12px', letterSpacing: '3px', textTransform: 'uppercase', fontWeight: '700', display: 'block', marginBottom: '15px' }}>
+          <span className="xmas-pill">
+            <span>🎁</span> Edición Navideña · Ingeniería de Interiores
+          </span>
+          <span style={{ color: 'var(--gold-primary)', fontSize: '12px', letterSpacing: '3px', textTransform: 'uppercase', fontWeight: '700', display: 'block', marginBottom: '12px' }}>
             Más que muebles, ingeniería de interiores
           </span>
           <h1 className="hero-title">
             MuebLess<br/>is Better.
           </h1>
-          <p style={{ color: 'var(--text-muted)', lineHeight: '1.8', fontSize: '1.15rem', maxWidth: '500px', margin: '20px 0 30px 0' }}>
-            Diseñamos y fabricamos el mueble exacto que tu espacio necesita. Acabados impecables, líneas limpias y entrega garantizada.
+          <p style={{ color: '#DCE4F2', lineHeight: '1.8', fontSize: '1.15rem', maxWidth: '510px', margin: '20px 0 30px 0', textShadow: '0 2px 10px rgba(0,0,0,0.4)' }}>
+            Estrena el mueble exacto que tu hogar merece estas fiestas. Acabados impecables en acero y melamina, diseño a medida y entrega garantizada.
           </p>
           <div style={{ display: 'flex', gap: '15px', flexWrap: 'wrap' }}>
             <button
               className="btn-gold"
               onClick={() => { window.location.href = tipoUsuario === 'cliente' ? '/mi-cuenta' : '/registro' }}
             >
-              Descubrir Colección
+              Descubrir Colección 🎄
             </button>
-            <a href="/cotizador" className="btn-outline">Cotizar a Medida</a>
+            <a href="/cotizador" className="btn-outline">Cotizar a Medida ✨</a>
           </div>
-          <div className="hero-microtrust" style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', marginTop: '25px' }}>
-            <span style={{ fontSize: '13px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>✔️ Sin compromiso</span>
-            <span style={{ fontSize: '13px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>✔️ Respuesta inmediata</span>
+          <div className="hero-microtrust" style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', marginTop: '24px' }}>
+            <span style={{ fontSize: '13px', color: '#DCE4F2', display: 'flex', alignItems: 'center', gap: '6px' }}>✔️ Cotización sin compromiso</span>
+            <span style={{ fontSize: '13px', color: '#DCE4F2', display: 'flex', alignItems: 'center', gap: '6px' }}>✔️ Atención inmediata</span>
+            <span style={{ fontSize: '13px', color: 'var(--gold-bright)', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: '600' }}>⭐ +1,000 hogares equipados</span>
           </div>
           
           <div className="stats-grid">
             {[{ n: '5', t: 'Sucursales' }, { n: '10+', t: 'Años Experiencia' }, { n: '100%', t: 'Satisfacción' }].map((s, i) => (
               <div key={i} className="stats-card">
-                <div style={{ color: 'var(--gold-primary)', fontWeight: '800', fontSize: '24px' }}>{s.n}</div>
+                <div style={{ color: 'var(--gold-bright)', fontWeight: '800', fontSize: '25px' }}>{s.n}</div>
                 <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '4px' }}>{s.t}</div>
               </div>
             ))}
@@ -620,16 +746,27 @@ export default function Home() {
         </div>
 
         <div style={{ textAlign: 'center', flex: '1', display: 'flex', justifyContent: 'center' }}>
-          <img src="/mascota.png" alt="Mascota MuebLess is Better" className="mascota-img mascota-float" style={{ width: '100%', maxWidth: '450px', objectFit: 'contain' }} />
+          <div className="mascota-frame">
+            <span className="xmas-sparkle" style={{ top: '14px', left: '22px', fontSize: '20px', animationDelay: '0s' }}>✦</span>
+            <span className="xmas-sparkle" style={{ top: '28px', right: '24px', fontSize: '16px', animationDelay: '1.1s' }}>❄</span>
+            <span className="xmas-sparkle" style={{ bottom: '20px', left: '28px', fontSize: '16px', animationDelay: '0.6s' }}>✦</span>
+            <span className="xmas-sparkle" style={{ bottom: '16px', right: '26px', fontSize: '20px', animationDelay: '1.7s' }}>✦</span>
+            <img
+              src="/mascota-navidad.png"
+              alt="Mascota Navideña MuebLess is Better"
+              className="mascota-img mascota-float"
+              style={{ width: '100%', maxWidth: '450px', objectFit: 'contain' }}
+            />
+          </div>
         </div>
       </div>
 
       {/* PROMOCIONES */}
       {configPortada && configPortada.activa && (
-        <section id="promociones" style={{ padding: '60px 5%', textAlign: 'center', background: 'rgba(212, 175, 55, 0.02)', borderTop: '1px solid rgba(255, 255, 255, 0.02)' }}>
+        <section id="promociones" style={{ padding: '60px 5%', textAlign: 'center', background: 'rgba(12, 23, 46, 0.55)', backdropFilter: 'blur(8px)', borderTop: '1px solid rgba(212, 175, 55, 0.18)' }}>
           <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
-            <h2 style={{ fontSize: '2rem', color: 'var(--text-main)', marginBottom: '40px', fontWeight: '800' }}>Oportunidades <span style={{ color: 'var(--gold-primary)' }}>Exclusivas</span></h2>
-            <a href={configPortada.link_destino} style={{ display: 'inline-block', borderRadius: '24px', overflow: 'hidden', boxShadow: '0 20px 50px rgba(0,0,0,0.5)', transition: 'transform 0.3s ease' }} className="promo-banner-hover">
+            <h2 style={{ fontSize: '2rem', color: 'var(--text-main)', marginBottom: '40px', fontWeight: '800' }}>🎄 Oportunidades <span style={{ color: 'var(--gold-primary)' }}>Exclusivas</span></h2>
+            <a href={configPortada.link_destino} style={{ display: 'inline-block', borderRadius: '24px', overflow: 'hidden', boxShadow: '0 20px 50px rgba(0,0,0,0.55)', transition: 'transform 0.3s ease' }} className="promo-banner-hover">
               <img src={configPortada.imagen_url} alt="Banner Promocional" style={{ width: '100%', maxWidth: '1000px', display: 'block' }} />
             </a>
           </div>
@@ -641,9 +778,9 @@ export default function Home() {
       {/* PRODUCTOS DESTACADOS */}
       <div id="productos" className="section-padding">
         <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-          <span style={{ color: 'var(--gold-primary)', fontSize: '12px', letterSpacing: '2px', textTransform: 'uppercase', fontWeight: '700' }}>Catálogo</span>
-          <h2 style={{ fontSize: '2.5rem', color: 'var(--text-main)', marginTop: '10px' }}>Selección <span style={{ color: 'var(--gold-primary)' }}>Destacada</span></h2>
-          <p style={{ color: 'var(--text-muted)', fontSize: '15px', maxWidth: '600px', margin: '15px auto 0' }}>Piezas diseñadas para elevar la estética de tu hogar con la máxima funcionalidad.</p>
+          <span style={{ color: 'var(--gold-primary)', fontSize: '12px', letterSpacing: '2px', textTransform: 'uppercase', fontWeight: '700' }}>Catálogo Navideño</span>
+          <h2 style={{ fontSize: '2.5rem', color: 'var(--text-main)', marginTop: '10px' }}>Selección <span style={{ color: 'var(--gold-primary)' }}>Destacada</span> ✨</h2>
+          <p style={{ color: '#DCE4F2', fontSize: '15px', maxWidth: '600px', margin: '15px auto 0' }}>Piezas diseñadas para transformar la estética de tu hogar con máxima funcionalidad en estas fiestas.</p>
         </div>
         
         <div className="producto-grid">
@@ -656,7 +793,7 @@ export default function Home() {
               <div style={{ padding: '24px' }}>
                 <h3 style={{ margin: '0 0 8px 0', fontSize: '1.2rem', fontWeight: '700' }}>{p.nombre}</h3>
                 <p style={{ color: 'var(--text-muted)', fontSize: '14px', lineHeight: '1.6', marginBottom: '15px' }}>{p.descripcion}</p>
-                <div style={{ color: 'var(--gold-bright)', fontSize: '1.4rem', fontWeight: '800' }}>{p.precio}</div>
+                <div style={{ color: 'var(--gold-bright)', fontSize: '1.45rem', fontWeight: '800' }}>{p.precio}</div>
                 
                 <div className="producto-cta-row">
                   <a
@@ -707,7 +844,7 @@ export default function Home() {
           <span style={{ color: 'var(--gold-primary)', fontSize: '12px', letterSpacing: '2px', textTransform: 'uppercase', fontWeight: '700' }}>Testimonios</span>
           <h2 style={{ fontSize: '2.5rem', color: 'var(--text-main)', marginTop: '10px' }}>Experiencias reales</h2>
           {!usuario && (
-            <p style={{ color: 'var(--text-muted)', fontSize: '15px', marginTop: '15px' }}>
+            <p style={{ color: '#DCE4F2', fontSize: '15px', marginTop: '15px' }}>
               Nos encanta escuchar a nuestra comunidad. Inicia sesión para compartir tu experiencia.
             </p>
           )}
@@ -722,7 +859,7 @@ export default function Home() {
                   key={n}
                   type="button"
                   onClick={() => setEstrellasResena(n)}
-                  style={{ background: 'none', border: 'none', fontSize: '28px', cursor: 'pointer', padding: '0', transition: 'transform 0.2s', color: n <= estrellasResena ? 'var(--gold-bright)' : 'rgba(255,255,255,0.1)' }}
+                  style={{ background: 'none', border: 'none', fontSize: '28px', cursor: 'pointer', padding: '0', transition: 'transform 0.2s', color: n <= estrellasResena ? 'var(--gold-bright)' : 'rgba(255,255,255,0.15)' }}
                   aria-label={`${n} estrellas`}
                 >
                   ★
@@ -754,7 +891,7 @@ export default function Home() {
               <div className="testimonio-stars">{'★'.repeat(r.estrellas)}{'☆'.repeat(5 - r.estrellas)}</div>
               <p className="testimonio-texto">"{r.texto}"</p>
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'rgba(212, 175, 55, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--gold-primary)', fontWeight: 'bold', fontSize: '16px' }}>
+                <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'rgba(212, 175, 55, 0.16)', border: '1px solid rgba(212, 175, 55, 0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--gold-bright)', fontWeight: 'bold', fontSize: '16px' }}>
                   {r.nombre.charAt(0).toUpperCase()}
                 </div>
                 <div>
@@ -797,12 +934,12 @@ export default function Home() {
       <div id="ubicacion" className="section-padding">
         <div style={{ textAlign: 'center', marginBottom: '50px' }}>
           <h2 style={{ fontSize: '2.5rem', color: 'var(--text-main)' }}>Nuestras <span style={{ color: 'var(--gold-primary)' }}>Sucursales</span></h2>
-          <p style={{ color: 'var(--text-muted)', marginTop: '10px' }}>Encuentra el punto MuebLess is Better más cercano a ti o comparte nuestra ubicación.</p>
+          <p style={{ color: '#DCE4F2', marginTop: '10px' }}>Encuentra el punto MuebLess is Better más cercano a ti o comparte nuestra ubicación.</p>
         </div>
         
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '25px' }}>
           {sucursales.map((s, i) => (
-            <div key={i} style={{ background: 'var(--bg-secondary)', padding: '30px', borderRadius: '24px', border: '1px solid rgba(255,255,255,0.03)', transition: 'transform 0.3s ease', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+            <div key={i} className="sucursal-card">
               <div>
                 <h4 style={{ color: 'var(--text-main)', margin: '0 0 12px 0', fontSize: '1.2rem' }}>{s.nombre}</h4>
                 <p style={{ fontSize: '14px', color: 'var(--text-muted)', lineHeight: '1.5', minHeight: '42px' }}>{s.dir}</p>
@@ -810,13 +947,13 @@ export default function Home() {
               <div style={{ marginTop: '25px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 <div style={{ display: 'flex', gap: '10px' }}>
                   <a href={s.wa} target="_blank" rel="noopener noreferrer" style={{ flex: 1, textAlign: 'center', background: '#25D366', color: 'white', padding: '10px 8px', borderRadius: '12px', fontSize: '12px', fontWeight: '600', textDecoration: 'none' }}>WhatsApp</a>
-                  <a href={s.link} target="_blank" rel="noopener noreferrer" style={{ flex: 1, textAlign: 'center', border: '1px solid rgba(255,255,255,0.2)', color: 'var(--text-main)', padding: '10px 8px', borderRadius: '12px', fontSize: '12px', fontWeight: '600', textDecoration: 'none' }}>Ver Mapa</a>
+                  <a href={s.link} target="_blank" rel="noopener noreferrer" style={{ flex: 1, textAlign: 'center', border: '1px solid rgba(255,255,255,0.25)', color: 'var(--text-main)', padding: '10px 8px', borderRadius: '12px', fontSize: '12px', fontWeight: '600', textDecoration: 'none' }}>Ver Mapa</a>
                 </div>
                 <a 
                   href={`${whatsappPrincipal}?text=${encodeURIComponent(`Hola, quiero compartir la ubicación de la *${s.nombre}*:\nDirección: ${s.dir}\nMapa: ${s.link}`)}`} 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  style={{ textAlign: 'center', background: 'rgba(212, 175, 55, 0.1)', border: '1px solid var(--gold-primary)', color: 'var(--gold-primary)', padding: '8px', borderRadius: '12px', fontSize: '12px', fontWeight: '600', textDecoration: 'none', transition: 'background 0.2s' }}
+                  style={{ textAlign: 'center', background: 'rgba(212, 175, 55, 0.14)', border: '1px solid var(--gold-primary)', color: 'var(--gold-bright)', padding: '8px', borderRadius: '12px', fontSize: '12px', fontWeight: '600', textDecoration: 'none', transition: 'background 0.2s' }}
                 >
                   📤 Compartir esta tienda por WhatsApp
                 </a>
@@ -826,7 +963,7 @@ export default function Home() {
         </div>
 
         {/* COMPARTIR DIRECCIÓN O REFERENCIA PERSONALIZADA */}
-        <div style={{ marginTop: '50px', background: 'var(--bg-secondary)', padding: '30px', borderRadius: '24px', border: '1px solid rgba(212, 175, 55, 0.2)', maxWidth: '700px', margin: '50px auto 0', textAlign: 'center' }}>
+        <div style={{ background: 'rgba(12, 23, 46, 0.85)', backdropFilter: 'blur(16px)', padding: '30px', borderRadius: '24px', border: '1px solid rgba(212, 175, 55, 0.3)', maxWidth: '700px', margin: '50px auto 0', textAlign: 'center', boxShadow: '0 18px 40px rgba(0,0,0,0.35)' }}>
           <h4 style={{ color: 'var(--text-main)', margin: '0 0 10px 0', fontSize: '1.2rem' }}>¿Deseas compartir una dirección o referencia propia?</h4>
           <p style={{ fontSize: '14px', color: 'var(--text-muted)', marginBottom: '20px' }}>Escribe tu ubicación exacta para envíos, entregas o proyectos y envíala directamente por WhatsApp:</p>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
@@ -853,16 +990,19 @@ export default function Home() {
       </div>
 
       {/* FOOTER PREMIUM */}
-      <footer style={{ padding: '60px 5%', textAlign: 'center', background: 'var(--bg-secondary)', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
-        <h2 style={{ color: 'var(--text-main)', margin: '0 0 15px 0', fontSize: '1.5rem', letterSpacing: '-0.5px' }}>
-          MuebLess <span style={{ color: 'var(--gold-primary)', fontWeight: '400' }}>is Better</span>
+      <footer style={{ padding: '60px 5%', textAlign: 'center', background: 'rgba(7, 15, 31, 0.9)', backdropFilter: 'blur(16px)', borderTop: '2px solid rgba(212, 175, 55, 0.28)' }}>
+        <h2 style={{ color: 'var(--text-main)', margin: '0 0 10px 0', fontSize: '1.5rem', letterSpacing: '-0.5px' }}>
+          MuebLess <span style={{ color: 'var(--gold-primary)', fontWeight: '400' }}>is Better</span> 🎄
         </h2>
+        <p style={{ color: '#FFF0A6', fontSize: '13.5px', margin: '0 0 18px 0' }}>
+          ¡Feliz Navidad y próspero Año Nuevo con espacios que inspiran!
+        </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '24px', margin: '20px 0 30px', fontSize: '13px', color: 'var(--text-muted)' }}>
           <span>🛡️ Garantía Absoluta</span>
           <span>💳 Inversión Segura</span>
           <span>🚚 Cobertura Nacional</span>
         </div>
-        <p style={{ color: 'rgba(255,255,255,0.3)', fontSize: '13px' }}>© 2026 MuebLess is Better Bolivia. Diseñado para espacios excepcionales.</p>
+        <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: '13px' }}>© 2026 MuebLess is Better Bolivia. Diseñado para espacios excepcionales.</p>
       </footer>
 
       {/* BOTÓN FLOTANTE TIKTOK */}

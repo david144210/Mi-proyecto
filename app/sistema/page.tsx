@@ -129,17 +129,18 @@ export default function Sistema() {
     }
   }, [])
 
-  // Estilo mejorado para las tarjetas de opciones con bordes dorados sutiles y fondo traslúcido
+  // Tarjetas de opciones con estética navideña sobria, buen contraste y cristal sutil
   const cardStyle: React.CSSProperties = { 
-    backgroundColor: 'rgba(255, 255, 255, 0.95)', 
-    borderRadius: '16px', 
+    backgroundColor: 'rgba(255, 255, 255, 0.92)', 
+    borderRadius: '18px', 
     padding: '24px 20px', 
-    boxShadow: '0 6px 16px rgba(0, 31, 63, 0.06)', 
+    boxShadow: '0 8px 20px rgba(0, 31, 63, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8)', 
     textDecoration: 'none', 
     color: '#001f3f', 
     textAlign: 'center',
-    border: '1px solid rgba(212, 175, 55, 0.25)',
-    backdropFilter: 'blur(6px)',
+    border: '1px solid rgba(212, 175, 55, 0.35)',
+    borderBottom: '3px solid rgba(201, 42, 62, 0.42)',
+    backdropFilter: 'blur(8px)',
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'center',
@@ -147,7 +148,7 @@ export default function Sistema() {
     transition: 'all 0.25s ease-in-out',
   }
 
-  if (loading) return <p style={{ textAlign: 'center', marginTop: '100px', color: '#001f3f', fontWeight: 'bold' }}>Cargando sistema...</p>
+  if (loading) return <p style={{ textAlign: 'center', marginTop: '100px', color: '#001f3f', fontWeight: 'bold' }}>🎄 Cargando sistema navideño...</p>
 
   const nombreMostrar = usuario?.usuario || usuario?.nombre || usuario?.carnet || 'Usuario'
   const esAdmin = usuario?.cargos?.es_admin === true
@@ -157,28 +158,54 @@ export default function Sistema() {
       fontFamily: 'Arial, sans-serif', 
       minHeight: '100vh', 
       backgroundColor: '#f4f6f9',
-      backgroundImage: 'linear-gradient(rgba(244, 246, 249, 0.93), rgba(244, 246, 249, 0.75)), url("/mascota.png")',
-      backgroundPosition: 'center',
+      backgroundImage: 'linear-gradient(180deg, rgba(244, 246, 249, 0.72) 0%, rgba(255, 250, 240, 0.66) 50%, rgba(244, 246, 249, 0.76) 100%), url("/fondo-principal.jpg")',
+      backgroundPosition: 'center top',
       backgroundRepeat: 'no-repeat',
-      backgroundSize: '450px',
+      backgroundSize: 'cover',
       backgroundAttachment: 'fixed'
     }}>
+      <style>{`
+        .sistema-card-hover:hover {
+          transform: translateY(-5px);
+          border-color: #D4AF37 !important;
+          border-bottom-color: #C92A3E !important;
+          box-shadow: 0 14px 26px rgba(0, 31, 63, 0.14), 0 0 16px rgba(212, 175, 55, 0.22) !important;
+          background-color: rgba(255, 255, 255, 0.98) !important;
+        }
+        .sistema-ribbon {
+          background: linear-gradient(90deg, rgba(152, 23, 40, 0.95), rgba(0, 31, 63, 0.96) 50%, rgba(27, 107, 78, 0.95));
+          color: #FFF8E7;
+          padding: 8px 20px;
+          text-align: center;
+          font-size: 12.5px;
+          font-weight: 600;
+          letter-spacing: 0.4px;
+          border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+        }
+      `}</style>
       
       {/* NAVBAR */}
-      <nav style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '15px 30px', backgroundColor: '#001f3f', color: 'white', position: 'sticky', top: 0, zIndex: 1000, boxShadow: '0 2px 10px rgba(0,0,0,0.2)' }}>
+      <nav style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '15px 30px', backgroundColor: '#001f3f', color: 'white', position: 'sticky', top: 0, zIndex: 1000, boxShadow: '0 4px 14px rgba(0,0,0,0.22)', borderBottom: '2px solid rgba(212, 175, 55, 0.45)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
           <button onClick={() => setIsMenuOpen(!isMenuOpen)} style={{ background: 'none', border: 'none', color: '#D4AF37', fontSize: '24px', cursor: 'pointer' }}>☰</button>
-          <img src="/mascota.png" alt="Logo" style={{ height: '40px', width: '40px', objectFit: 'contain' }} />
-          <a href="/" style={{ fontWeight: 'bold', fontSize: '20px', color: 'white', textDecoration: 'none', letterSpacing: '0.5px' }}>Muebles is Better</a>
+          <img src="/mascota-navidad.png" alt="Logo Navideño" style={{ height: '42px', width: '42px', objectFit: 'contain', borderRadius: '10px', backgroundColor: 'rgba(255,255,255,0.08)', padding: '2px' }} />
+          <a href="/" style={{ fontWeight: 'bold', fontSize: '20px', color: 'white', textDecoration: 'none', letterSpacing: '0.5px' }}>
+            Muebles is Better <span style={{ fontSize: '15px' }} title="Edición Navideña">🎄</span>
+          </a>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
-          <span style={{ color: '#D4AF37', fontSize: '14px', fontWeight: '600' }}>{nombreMostrar} 👤</span>
-          <a href="/" style={{ backgroundColor: '#D4AF37', color: '#001f3f', padding: '6px 15px', borderRadius: '20px', fontSize: '12px', textDecoration: 'none', fontWeight: 'bold' }}>Salir</a>
+          <span style={{ color: '#FFE033', fontSize: '14px', fontWeight: '600' }}>{nombreMostrar} ✨</span>
+          <a href="/" style={{ background: 'linear-gradient(135deg, #FFE033, #D4AF37)', color: '#001f3f', padding: '6px 15px', borderRadius: '20px', fontSize: '12px', textDecoration: 'none', fontWeight: 'bold', boxShadow: '0 2px 8px rgba(212, 175, 55, 0.3)' }}>Salir</a>
         </div>
       </nav>
 
+      {/* CINTA NAVIDEÑA SUPERIOR */}
+      <div className="sistema-ribbon">
+        🎄✨ ¡Felices Fiestas! Panel Operativo Navideño — Mantengamos la excelencia en cada pedido ✨🎁
+      </div>
+
       {/* MENÚ HAMBURGUESA LATERAL */}
-      <div style={{ position: 'fixed', top: 0, left: isMenuOpen ? 0 : '-250px', height: '100%', width: '250px', backgroundColor: '#001f3f', transition: '0.3s', padding: '80px 20px', zIndex: 900, boxShadow: '2px 0 10px rgba(0,0,0,0.3)' }}>
+      <div style={{ position: 'fixed', top: 0, left: isMenuOpen ? 0 : '-250px', height: '100%', width: '250px', backgroundColor: '#001f3f', transition: '0.3s', padding: '80px 20px', zIndex: 900, boxShadow: '2px 0 14px rgba(0,0,0,0.35)', borderRight: '2px solid rgba(212, 175, 55, 0.4)' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <a href="/cotizador" style={{ color: '#D4AF37', textDecoration: 'none', fontSize: '18px', borderBottom: '1px solid rgba(212, 175, 55, 0.3)', paddingBottom: '10px' }}>⚡ Cotizador</a>
           <a href="/productos" style={{ color: '#D4AF37', textDecoration: 'none', fontSize: '18px', borderBottom: '1px solid rgba(212, 175, 55, 0.3)', paddingBottom: '10px' }}>📦 Productos</a>
@@ -190,22 +217,24 @@ export default function Sistema() {
       </div>
 
       <div style={{ padding: '40px', maxWidth: '1200px', margin: '0 auto' }}>
-        <h1 style={{ marginBottom: '8px', color: '#001f3f', fontWeight: '700' }}>Bienvenido de vuelta, {nombreMostrar.split(' ')[0]} 👋</h1>
-        <p style={{ color: '#555', marginBottom: '30px', fontWeight: '500' }}>{usuario?.cargos?.nombre}</p>
+        <div style={{ backgroundColor: 'rgba(255, 255, 255, 0.88)', backdropFilter: 'blur(8px)', padding: '20px 24px', borderRadius: '18px', border: '1px solid rgba(212, 175, 55, 0.35)', marginBottom: '30px', boxShadow: '0 6px 18px rgba(0, 31, 63, 0.06)' }}>
+          <h1 style={{ margin: '0 0 6px 0', color: '#001f3f', fontWeight: '700' }}>🎄 Bienvenido de vuelta, {nombreMostrar.split(' ')[0]} 👋</h1>
+          <p style={{ color: '#475569', margin: 0, fontWeight: '500' }}>{usuario?.cargos?.nombre}</p>
+        </div>
 
         {/* WIDGET DE PROGRESIÓN PERSONAL */}
         {esVendedorAsignado && <ProgresoWidget />}
 
-        {/* ── SECCIÓN VENDEDOR DEL MES (DISEÑO CIRCULAR / ESTRELLA) ── */}
+        {/* ── SECCIÓN VENDEDOR DEL MES (DISEÑO CIRCULAR / ESTRELLA NAVIDEÑA) ── */}
         {esVendedorAsignado && (
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '40px' }}>
             <div style={{
-              background: 'linear-gradient(135deg, #001f3f 0%, #002c59 100%)',
+              background: 'linear-gradient(135deg, #001f3f 0%, #002c59 55%, #164232 100%)',
               borderRadius: '24px',
               padding: '24px 30px',
               color: 'white',
               border: '2px solid #D4AF37',
-              boxShadow: '0 10px 25px rgba(212, 175, 55, 0.25)',
+              boxShadow: '0 12px 28px rgba(212, 175, 55, 0.28), 0 0 20px rgba(201, 42, 62, 0.16)',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
@@ -215,24 +244,24 @@ export default function Sistema() {
               position: 'relative',
               overflow: 'hidden'
             }}>
-              {/* Decoración de estrella superior */}
+              {/* Decoración de estrella navideña superior */}
               <div style={{
                 position: 'absolute',
                 top: '12px',
                 right: '15px',
-                fontSize: '18px',
-                filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.3))'
+                fontSize: '19px',
+                filter: 'drop-shadow(0 2px 6px rgba(255, 224, 51, 0.5))'
               }}>
-                ⭐
+                🎄⭐
               </div>
 
               {/* FOTO CIRCULAR DESTACADA */}
               <div style={{ 
                 width: '95px', height: '95px', borderRadius: '50%', 
-                backgroundColor: '#111', border: '3px solid #D4AF37', 
+                backgroundColor: '#111', border: '3px solid #FFE033', 
                 display: 'flex', alignItems: 'center', justifyContent: 'center', 
                 overflow: 'hidden', margin: '8px 0 14px 0', 
-                boxShadow: '0 6px 18px rgba(212, 175, 55, 0.4)' 
+                boxShadow: '0 6px 18px rgba(212, 175, 55, 0.45)' 
               }}>
                 {vendedorMes?.foto ? (
                   <img src={vendedorMes.foto} alt="Vendedor del Mes" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -243,7 +272,7 @@ export default function Sistema() {
 
               {/* ETIQUETA */}
               <span style={{ 
-                backgroundColor: '#D4AF37', 
+                background: 'linear-gradient(135deg, #FFE033, #D4AF37)', 
                 color: '#001f3f', 
                 padding: '4px 14px', 
                 borderRadius: '12px', 
@@ -263,7 +292,7 @@ export default function Sistema() {
               </h2>
 
               {/* SUBTÍTULO */}
-              <p style={{ margin: 0, color: '#cbd5e1', fontSize: '12px', fontWeight: '500' }}>
+              <p style={{ margin: 0, color: '#e2e8f0', fontSize: '12px', fontWeight: '500' }}>
                 Período Anterior
               </p>
             </div>
@@ -272,76 +301,76 @@ export default function Sistema() {
 
         {/* GRILLA DE OPCIONES DEL SISTEMA */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '20px' }}>
-          <a href="/perfil" style={cardStyle}><div style={{ fontSize: '38px', marginBottom: '10px' }}>👤</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Mi Perfil</h3></a>
-          <a href="/clientes" style={cardStyle}><div style={{ fontSize: '38px', marginBottom: '10px' }}>👥</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Clientes</h3></a>
-          <a href="/stock" style={cardStyle}><div style={{ fontSize: '38px', marginBottom: '10px' }}>🏪</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Tiendas</h3></a>
+          <a href="/perfil" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>👤</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Mi Perfil</h3></a>
+          <a href="/clientes" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>👥</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Clientes</h3></a>
+          <a href="/stock" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>🏪</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Tiendas</h3></a>
 
           {(esAdmin || !!usuario?.cargos?.puede_ver_cotizador) && (
-            <a href="/ventas" style={cardStyle}><div style={{ fontSize: '38px', marginBottom: '10px' }}>💰</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Ventas</h3></a>
+            <a href="/ventas" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>💰</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Ventas</h3></a>
           )}
           {(esAdmin || !!usuario?.cargos?.puede_ver_caja_chica) && (
-            <a href="/cajas" style={cardStyle}><div style={{ fontSize: '38px', marginBottom: '10px' }}>🧾</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Caja Chica</h3></a>
+            <a href="/cajas" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>🧾</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Caja Chica</h3></a>
           )}
           {(esAdmin || !!usuario?.cargos?.puede_ver_entregas || !!usuario?.cargos?.puede_gestionar_encargado_delivery) && (
-            <a href="/deliverys" style={cardStyle}><div style={{ fontSize: '38px', marginBottom: '10px' }}>🚚</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Deliverys</h3></a>
+            <a href="/deliverys" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>🚚</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Deliverys</h3></a>
           )}
           {esAdmin && (
-            <a href="/personal" style={cardStyle}><div style={{ fontSize: '38px', marginBottom: '10px' }}>🏢</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Personal</h3></a>
+            <a href="/personal" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>🏢</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Personal</h3></a>
           )}
           {esAdmin && (
-            <a href="/ventas/anular" style={cardStyle}><div style={{ fontSize: '38px', marginBottom: '10px' }}>🏢</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Anular Ventas</h3></a>
+            <a href="/ventas/anular" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>🏢</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Anular Ventas</h3></a>
           )}
           {(esAdmin || !!usuario?.cargos?.puede_ver_compras) && (
             <>
-              <a href="/melaminas" style={cardStyle}><div style={{ fontSize: '38px', marginBottom: '10px' }}>🧱</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Registro de Melaminas</h3></a>
-              <a href="/compra-melaminas" style={cardStyle}><div style={{ fontSize: '38px', marginBottom: '10px' }}>🛒</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Compra de Melaminas</h3></a>
-              <a href="/aceros" style={cardStyle}><div style={{ fontSize: '38px', marginBottom: '10px' }}>⛓</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Registro Acero</h3></a>
-              <a href="/compras-acero" style={cardStyle}><div style={{ fontSize: '38px', marginBottom: '10px' }}>💰⛓</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Compra Acero</h3></a>
-              <a href="/accesorios" style={cardStyle}><div style={{ fontSize: '38px', marginBottom: '10px' }}>⚙️</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Registro Accesorios</h3></a>
-              <a href="/compras-accesorios" style={cardStyle}><div style={{ fontSize: '38px', marginBottom: '10px' }}>💰⚙️</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Compra Accesorios</h3></a>
-              <a href="/insumos" style={cardStyle}><div style={{ fontSize: '38px', marginBottom: '10px' }}>🧪</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Registro Insumos</h3></a>
-              <a href="/compras-insumos" style={cardStyle}><div style={{ fontSize: '38px', marginBottom: '10px' }}>💰🧪</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Compra Insumos</h3></a>
-              <a href="/proveedores" style={cardStyle}><div style={{ fontSize: '38px', marginBottom: '10px' }}>👩‍🚒</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Proveedores</h3></a>
+              <a href="/melaminas" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>🧱</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Registro de Melaminas</h3></a>
+              <a href="/compra-melaminas" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>🛒</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Compra de Melaminas</h3></a>
+              <a href="/aceros" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>⛓</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Registro Acero</h3></a>
+              <a href="/compras-acero" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>💰⛓</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Compra Acero</h3></a>
+              <a href="/accesorios" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>⚙️</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Registro Accesorios</h3></a>
+              <a href="/compras-accesorios" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>💰⚙️</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Compra Accesorios</h3></a>
+              <a href="/insumos" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>🧪</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Registro Insumos</h3></a>
+              <a href="/compras-insumos" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>💰🧪</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Compra Insumos</h3></a>
+              <a href="/proveedores" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>👩‍🚒</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Proveedores</h3></a>
             </>
           )}
           {(esAdmin || !!usuario?.cargos?.puede_ver_produccion) && (
             <>
-              <a href="/produccion" style={cardStyle}><div style={{ fontSize: '38px', marginBottom: '10px' }}>🏭</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Producción</h3></a>
-              <a href="/presupuestos_prod" style={cardStyle}><div style={{ fontSize: '38px', marginBottom: '10px' }}>🧮</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Presupuestos de Producción</h3></a>
-              <a href="/construccion" style={cardStyle}><div style={{ fontSize: '38px', marginBottom: '10px' }}>🚧</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Construcción</h3></a>
-              <a href="/almacenes" style={cardStyle}><div style={{ fontSize: '38px', marginBottom: '10px' }}>🏷</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Almacenes</h3></a>
-              <a href="/taller" style={cardStyle}><div style={{ fontSize: '38px', marginBottom: '10px' }}>🔧</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Taller</h3></a>
+              <a href="/produccion" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>🏭</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Producción</h3></a>
+              <a href="/presupuestos_prod" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>🧮</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Presupuestos de Producción</h3></a>
+              <a href="/construccion" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>🚧</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Construcción</h3></a>
+              <a href="/almacenes" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>🏷</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Almacenes</h3></a>
+              <a href="/taller" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>🔧</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Taller</h3></a>
             </>
           )}
           {(esAdmin || !!usuario?.cargos?.puede_ver_entregas) && (
             <>
-              <a href="/entregas" style={cardStyle}><div style={{ fontSize: '38px', marginBottom: '10px' }}>📦</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Despachos</h3></a>
-              <a href="/cobros" style={cardStyle}><div style={{ fontSize: '38px', marginBottom: '10px' }}>💲</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Cobros</h3></a>
+              <a href="/entregas" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>📦</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Despachos</h3></a>
+              <a href="/cobros" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>💲</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Cobros</h3></a>
             </>
           )}
           {(esAdmin || !!usuario?.cargos?.puede_ver_entregas || !!usuario?.cargos?.puede_ver_mk) && (
             <>
-              <a href="/consulta" style={cardStyle}><div style={{ fontSize: '38px', marginBottom: '10px' }}>📈</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Informe Ventas</h3></a>
-              <a href="/ventas/smart" style={cardStyle}><div style={{ fontSize: '38px', marginBottom: '10px' }}>🤯</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Business Intelligence</h3></a>
+              <a href="/consulta" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>📈</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Informe Ventas</h3></a>
+              <a href="/ventas/smart" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>🤯</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Business Intelligence</h3></a>
             </>
           )}
           {esAdmin && (
-            <a href="/contabilidad" style={cardStyle}><div style={{ fontSize: '38px', marginBottom: '10px' }}>📊</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Contabilidad</h3></a>
+            <a href="/contabilidad" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>📊</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Contabilidad</h3></a>
           )}
           {(esAdmin || !!usuario?.cargos?.puede_ver_mk) && (
             <>
-              <a href="/marketing" style={cardStyle}><div style={{ fontSize: '38px', marginBottom: '10px' }}>🎁</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Editar Portada</h3></a>
-              <a href="/admin-promociones" style={cardStyle}><div style={{ fontSize: '38px', marginBottom: '10px' }}>🎁</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Editar Promociones</h3></a>
+              <a href="/marketing" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>🎁</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Editar Portada</h3></a>
+              <a href="/admin-promociones" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>🎁</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Editar Promociones</h3></a>
             </>
           )}
           {(esAdmin || !!usuario?.cargos?.puede_ver_rrhh || !!usuario?.cargos?.puede_gestionar_rrhh) && (
-            <>
-              <a href="/entrada" style={cardStyle}><div style={{ fontSize: '38px', marginBottom: '10px' }}>🕐</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Mi Asistencia</h3></a>
-              <a href="/rrhh" style={cardStyle}><div style={{ fontSize: '38px', marginBottom: '10px' }}>👩‍🎓</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Recursos Humanos</h3></a>
-            </>
+            <a href="/entrada" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>🕐</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Mi Asistencia</h3></a>
+          )}
+          {(esAdmin || !!usuario?.cargos?.puede_ver_rrhh || !!usuario?.cargos?.puede_gestionar_rrhh || !!usuario?.cargos?.puede_ver_vendedores) && (
+            <a href="/rrhh" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>👩‍🎓</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Recursos Humanos</h3></a>
           )}
           {(esAdmin || !!usuario) && (
-            <a href="/kiosco" style={cardStyle}><div style={{ fontSize: '38px', marginBottom: '10px' }}>👥</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Codigo de personal</h3></a>
+            <a href="/kiosco" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>👥</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Codigo de personal</h3></a>
           )}
         </div>
       </div>
@@ -355,10 +384,10 @@ export default function Sistema() {
             bottom: '90px',
             right: '25px',
             backgroundColor: '#001f3f',
-            color: '#D4AF37',
+            color: '#FFE033',
             borderRadius: '50px',
             padding: '12px 22px',
-            boxShadow: '0 6px 20px rgba(0,0,0,0.3)',
+            boxShadow: '0 6px 20px rgba(0,0,0,0.32)',
             display: 'flex',
             alignItems: 'center',
             gap: '10px',
@@ -384,10 +413,10 @@ export default function Sistema() {
           bottom: '25px',
           right: '25px',
           backgroundColor: '#001f3f',
-          color: '#D4AF37',
+          color: '#FFE033',
           borderRadius: '50px',
           padding: '12px 22px',
-          boxShadow: '0 6px 20px rgba(0,0,0,0.3)',
+          boxShadow: '0 6px 20px rgba(0,0,0,0.32)',
           display: 'flex',
           alignItems: 'center',
           gap: '10px',
