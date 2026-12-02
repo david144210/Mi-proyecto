@@ -263,6 +263,21 @@ export default function Home() {
 
   const whatsappPrincipal = sucursales[0].wa
 
+  const lucesNavidenas = [
+    { color: '#FFE033', delay: '0s' },
+    { color: '#FF3B4E', delay: '0.55s' },
+    { color: '#38BDF8', delay: '1.1s' },
+    { color: '#4ADE80', delay: '1.65s' },
+    { color: '#FFE033', delay: '0.35s' },
+    { color: '#FF3B4E', delay: '0.9s' },
+    { color: '#FBBF24', delay: '1.45s' },
+    { color: '#4ADE80', delay: '0.2s' },
+    { color: '#FF3B4E', delay: '0.75s' },
+    { color: '#38BDF8', delay: '1.3s' },
+    { color: '#FFE033', delay: '1.85s' },
+    { color: '#4ADE80', delay: '0.5s' },
+  ]
+
   return (
     <div className="app-shell">
       <style>{`
@@ -289,6 +304,94 @@ export default function Home() {
           50% { background-position: 100% 50%; }
           100% { background-position: 0% 50%; }
         }
+        @keyframes xmasBulbToggle {
+          0%, 42% {
+            opacity: 1;
+            transform: scale(1.12);
+            box-shadow: 0 0 12px currentColor, 0 0 22px currentColor;
+            filter: brightness(1.25);
+          }
+          48%, 92% {
+            opacity: 0.14;
+            transform: scale(0.9);
+            box-shadow: 0 0 0 transparent;
+            filter: brightness(0.45);
+          }
+          100% {
+            opacity: 1;
+            transform: scale(1.12);
+            box-shadow: 0 0 12px currentColor, 0 0 22px currentColor;
+            filter: brightness(1.25);
+          }
+        }
+        @keyframes ornamentSway {
+          0%, 100% { transform: rotate(-3deg); }
+          50% { transform: rotate(3deg); }
+        }
+
+        .xmas-garland-bar {
+          position: relative;
+          width: 100%;
+          overflow: hidden;
+          pointer-events: none;
+          padding: 8px 12px 12px;
+          display: flex;
+          justify-content: center;
+          align-items: flex-start;
+          gap: 24px;
+          background: linear-gradient(180deg, rgba(21, 84, 61, 0.34), rgba(7, 15, 31, 0.08));
+          border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .xmas-garland-bar::before {
+          content: "";
+          position: absolute;
+          top: 9px;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: repeating-linear-gradient(
+            90deg,
+            rgba(27, 107, 78, 0.85) 0px,
+            rgba(27, 107, 78, 0.85) 14px,
+            rgba(212, 175, 55, 0.45) 14px,
+            rgba(212, 175, 55, 0.45) 22px
+          );
+        }
+
+        .xmas-bulb {
+          width: 11px;
+          height: 15px;
+          border-radius: 50% 50% 45% 45%;
+          position: relative;
+          z-index: 2;
+          animation: xmasBulbToggle 2.2s steps(1, end) infinite;
+        }
+
+        .xmas-bulb::before {
+          content: "";
+          position: absolute;
+          top: -4px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 6px;
+          height: 4px;
+          background: #1e293b;
+          border-radius: 2px 2px 0 0;
+        }
+
+        .xmas-ornament-float {
+          position: fixed;
+          top: 78px;
+          z-index: 40;
+          pointer-events: none;
+          transform-origin: top center;
+          animation: ornamentSway 4.5s ease-in-out infinite;
+          opacity: 0.9;
+        }
+
+        .xmas-ornament-left { left: 18px; }
+        .xmas-ornament-right { right: 18px; animation-delay: 1.4s; }
         
         .mascota-float {
           animation: float 4s ease-in-out infinite;
@@ -300,6 +403,10 @@ export default function Home() {
           filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 22px rgba(255, 224, 51, 0.22));
         }
 
+        .mascota-solida {
+          background: transparent;
+          display: block;
+        }
 
         .mascotas-duo {
           display: flex;
@@ -388,7 +495,7 @@ export default function Home() {
 
         .hero-section {
           display: flex; align-items: center; justify-content: space-between;
-          padding: 145px 5% 80px; max-width: 1400px; margin: 0 auto;
+          padding: 135px 5% 80px; max-width: 1400px; margin: 0 auto;
           min-height: 85vh; gap: 40px; box-sizing: border-box;
           animation: fadeIn 0.8s ease-out;
         }
@@ -623,7 +730,18 @@ export default function Home() {
             -webkit-backdrop-filter: none;
             background: rgba(12, 23, 46, 0.68);
           }
-          .hero-section { flex-direction: column; text-align: center; padding-top: 135px; }
+          .xmas-garland-bar {
+            gap: 12px;
+            padding: 6px 8px 10px;
+          }
+          .xmas-bulb {
+            width: 8px;
+            height: 11px;
+          }
+          .xmas-ornament-float {
+            display: none;
+          }
+          .hero-section { flex-direction: column; text-align: center; padding-top: 125px; }
           .hero-microtrust { justify-content: center; }
           .stats-grid { gap: 10px; }
           .producto-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
@@ -692,10 +810,24 @@ export default function Home() {
         </button>
       </nav>
 
-      {/* CINTA NAVIDEÑA + BARRA DE CONFIANZA */}
+      {/* CINTA NAVIDEÑA + SERIE DE LUCES QUE PRENDEN Y APAGAN + BARRA DE CONFIANZA */}
       <div style={{ marginTop: '70px' }}>
         <div className="xmas-ribbon-banner">
           🎄✨ Especial de Navidad: Renueva tu hogar con muebles de ingeniería a medida y entrega garantizada en toda Bolivia ✨🎁
+        </div>
+        <div className="xmas-garland-bar" aria-hidden="true">
+          {lucesNavidenas.map((luz, idx) => (
+            <span
+              key={idx}
+              className="xmas-bulb"
+              style={{
+                backgroundColor: luz.color,
+                color: luz.color,
+                animationDelay: luz.delay,
+                marginTop: idx % 2 === 0 ? '2px' : '11px',
+              }}
+            />
+          ))}
         </div>
         <div className="trust-bar">
           <span>💎 Calidad Premium Minimalista</span>
@@ -703,6 +835,25 @@ export default function Home() {
           <span>🛡️ Respaldo directo de fábrica</span>
           <span>💳 Facilidades de pago seguras</span>
         </div>
+      </div>
+
+      {/* ESFERAS NAVIDEÑAS LATERALES (SOLO ESCRITORIO) */}
+      <div className="xmas-ornament-float xmas-ornament-left" aria-hidden="true">
+        <svg width="46" height="92" viewBox="0 0 46 92" fill="none">
+          <line x1="23" y1="0" x2="23" y2="28" stroke="#D4AF37" strokeWidth="1.5" strokeDasharray="2 2" />
+          <rect x="18" y="26" width="10" height="6" rx="1.5" fill="#D4AF37" />
+          <circle cx="23" cy="52" r="20" fill="#C92A3E" stroke="#FFE033" strokeWidth="1.5" />
+          <path d="M9 46C15 53 31 53 37 46" stroke="#FFE033" strokeWidth="1.5" />
+        </svg>
+      </div>
+
+      <div className="xmas-ornament-float xmas-ornament-right" aria-hidden="true">
+        <svg width="46" height="92" viewBox="0 0 46 92" fill="none">
+          <line x1="23" y1="0" x2="23" y2="28" stroke="#D4AF37" strokeWidth="1.5" strokeDasharray="2 2" />
+          <rect x="18" y="26" width="10" height="6" rx="1.5" fill="#D4AF37" />
+          <circle cx="23" cy="52" r="20" fill="#1B6B4E" stroke="#FFE033" strokeWidth="1.5" />
+          <path d="M9 56C15 49 31 49 37 56" stroke="#FFE033" strokeWidth="1.5" />
+        </svg>
       </div>
 
       {/* HERO SECTION */}
@@ -756,7 +907,7 @@ export default function Home() {
               <img
                 src="/mascota-navidad.png"
                 alt="Mascota Navideña MuebLess is Better"
-                className="mascota-float mascota-transparente"
+                className="mascota-float mascota-solida"
                 style={{ width: '100%', maxWidth: '290px', objectFit: 'contain' }}
               />
             </div>
@@ -765,7 +916,7 @@ export default function Home() {
               <img
                 src="/mascota-mujer.png"
                 alt="Mascota Femenina Navideña MuebLess is Better"
-                className="mascota-float-alt mascota-transparente"
+                className="mascota-float-alt mascota-solida"
                 style={{ width: '100%', maxWidth: '300px', objectFit: 'contain' }}
               />
             </div>
