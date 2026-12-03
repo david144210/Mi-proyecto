@@ -837,24 +837,119 @@ export default function Home() {
         </div>
       </div>
 
-      {/* ESFERAS NAVIDEÑAS LATERALES (SOLO ESCRITORIO) */}
-      <div className="xmas-ornament-float xmas-ornament-left" aria-hidden="true">
-        <svg width="46" height="92" viewBox="0 0 46 92" fill="none">
-          <line x1="23" y1="0" x2="23" y2="28" stroke="#D4AF37" strokeWidth="1.5" strokeDasharray="2 2" />
-          <rect x="18" y="26" width="10" height="6" rx="1.5" fill="#D4AF37" />
-          <circle cx="23" cy="52" r="20" fill="#C92A3E" stroke="#FFE033" strokeWidth="1.5" />
-          <path d="M9 46C15 53 31 53 37 46" stroke="#FFE033" strokeWidth="1.5" />
-        </svg>
-      </div>
+{/* ESFERAS NAVIDEÑAS REALISTAS LATERALES (SOLO ESCRITORIO) */}
+<div className="xmas-ornament-float xmas-ornament-left" aria-hidden="true">
+  <svg width="68" height="126" viewBox="0 0 68 126" fill="none">
+    <defs>
+      <radialGradient id="bolaRoja3D" cx="34%" cy="28%" r="70%">
+        <stop offset="0%" stopColor="#FF9AA6" />
+        <stop offset="22%" stopColor="#E02438" />
+        <stop offset="68%" stopColor="#9E1120" />
+        <stop offset="100%" stopColor="#42040B" />
+      </radialGradient>
+      <linearGradient id="casquilloOro" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stopColor="#8C6214" />
+        <stop offset="35%" stopColor="#FFF099" />
+        <stop offset="65%" stopColor="#D4AF37" />
+        <stop offset="100%" stopColor="#6E4A0B" />
+      </linearGradient>
+      <radialGradient id="reflejoLuz" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.85" />
+        <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+      </radialGradient>
+    </defs>
 
-      <div className="xmas-ornament-float xmas-ornament-right" aria-hidden="true">
-        <svg width="46" height="92" viewBox="0 0 46 92" fill="none">
-          <line x1="23" y1="0" x2="23" y2="28" stroke="#D4AF37" strokeWidth="1.5" strokeDasharray="2 2" />
-          <rect x="18" y="26" width="10" height="6" rx="1.5" fill="#D4AF37" />
-          <circle cx="23" cy="52" r="20" fill="#1B6B4E" stroke="#FFE033" strokeWidth="1.5" />
-          <path d="M9 56C15 49 31 49 37 56" stroke="#FFE033" strokeWidth="1.5" />
-        </svg>
-      </div>
+    {/* Hilo fino */}
+    <line x1="34" y1="0" x2="34" y2="30" stroke="#E8C968" strokeWidth="1.4" />
+    <circle cx="34" cy="30" r="3.5" stroke="#FFE066" strokeWidth="1.4" fill="none" />
+
+    {/* Casquillo metálico */}
+    <rect x="27" y="33" width="14" height="9" rx="2" fill="url(#casquilloOro)" />
+    <line x1="28" y1="36" x2="40" y2="36" stroke="#FFF8C9" strokeWidth="0.8" opacity="0.7" />
+
+    {/* Bola roja con volumen 3D */}
+    <circle cx="34" cy="72" r="28" fill="url(#bolaRoja3D)" />
+
+    {/* Banda dorada sutil con relieve */}
+    <path
+      d="M7.5 65C20 75 48 75 60.5 65"
+      stroke="url(#casquilloOro)"
+      strokeWidth="3"
+      strokeLinecap="round"
+      opacity="0.9"
+    />
+    <path
+      d="M8.5 79C20.5 89 47.5 89 59.5 79"
+      stroke="url(#casquilloOro)"
+      strokeWidth="2"
+      strokeLinecap="round"
+      opacity="0.75"
+    />
+
+    {/* Brillo especular superior izquierdo */}
+    <ellipse
+      cx="24"
+      cy="55"
+      rx="8"
+      ry="5"
+      transform="rotate(-28 24 55)"
+      fill="url(#reflejoLuz)"
+    />
+    <circle cx="20" cy="52" r="2.2" fill="#FFFFFF" opacity="0.9" />
+  </svg>
+</div>
+
+<div className="xmas-ornament-float xmas-ornament-right" aria-hidden="true">
+  <svg width="68" height="126" viewBox="0 0 68 126" fill="none">
+    <defs>
+      <radialGradient id="bolaDorada3D" cx="34%" cy="28%" r="70%">
+        <stop offset="0%" stopColor="#FFF7B2" />
+        <stop offset="28%" stopColor="#F2C94C" />
+        <stop offset="72%" stopColor="#B8861B" />
+        <stop offset="100%" stopColor="#4A3104" />
+      </radialGradient>
+      <linearGradient id="casquilloPlataOro" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stopColor="#7A5612" />
+        <stop offset="40%" stopColor="#FFF6B8" />
+        <stop offset="100%" stopColor="#634308" />
+      </linearGradient>
+      <radialGradient id="reflejoLuzDer" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.85" />
+        <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+      </radialGradient>
+    </defs>
+
+    {/* Hilo fino */}
+    <line x1="34" y1="0" x2="34" y2="30" stroke="#E8C968" strokeWidth="1.4" />
+    <circle cx="34" cy="30" r="3.5" stroke="#FFE066" strokeWidth="1.4" fill="none" />
+
+    {/* Casquillo metálico */}
+    <rect x="27" y="33" width="14" height="9" rx="2" fill="url(#casquilloPlataOro)" />
+
+    {/* Bola dorada con volumen 3D */}
+    <circle cx="34" cy="72" r="28" fill="url(#bolaDorada3D)" />
+
+    {/* Detalle festivo */}
+    <path
+      d="M7 72C20 61 48 61 61 72"
+      stroke="#FFF9D6"
+      strokeWidth="2"
+      strokeLinecap="round"
+      opacity="0.65"
+    />
+
+    {/* Brillo especular */}
+    <ellipse
+      cx="24"
+      cy="55"
+      rx="8"
+      ry="5"
+      transform="rotate(-28 24 55)"
+      fill="url(#reflejoLuzDer)"
+    />
+    <circle cx="20" cy="52" r="2.2" fill="#FFFFFF" opacity="0.9" />
+  </svg>
+</div>
 
       {/* HERO SECTION */}
       <div className="hero-section">
