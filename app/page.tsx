@@ -160,7 +160,7 @@ export default function Home() {
   const handleCompartir = async () => {
     const shareData = {
       title: 'MuebLess is Better',
-      text: 'Mira estos muebles increíbles 🎄✨',
+      text: 'Mira estos muebles increíbles para iniciar el 2027 🥂✨',
       url: typeof window !== 'undefined' ? window.location.origin : '',
     }
     if (typeof navigator !== 'undefined' && (navigator as any).share) {
@@ -256,39 +256,39 @@ export default function Home() {
   ]
 
   const productosDestacados = [
-    { nombre: 'Ropero Skan', descripcion: 'Diseño cómodo y elegante para sala moderna.', precio: 'Bs. 1250', imagen: '/productos/ropero-skan.jpg', badge: '🎄 Más vendido · Navidad' },
-    { nombre: 'Esquinero para living', descripcion: 'Mueble de acero con acabado elegante para tu sala de estar.', precio: 'Bs. 530', imagen: '/productos/esquinero.jpg', badge: '✨ Ideal para regalo' },
+    { nombre: 'Ropero Skan', descripcion: 'Diseño cómodo y elegante para sala moderna.', precio: 'Bs. 1250', imagen: '/productos/ropero-skan.jpg', badge: '🥂 Más vendido · Año Nuevo' },
+    { nombre: 'Esquinero para living', descripcion: 'Mueble de acero con acabado elegante para tu sala de estar.', precio: 'Bs. 530', imagen: '/productos/esquinero.jpg', badge: '✨ Especial 2027' },
     { nombre: 'Recibidor para sala', descripcion: 'Mueble ideal para tu sala', precio: 'Bs. 990', imagen: '/productos/recibidor.jpg' },
   ] satisfies ProductoDestacado[]
 
   const whatsappPrincipal = sucursales[0].wa
 
-  const lucesNavidenas = [
-    { color: '#FFE033', delay: '0s' },
-    { color: '#FF3B4E', delay: '0.55s' },
-    { color: '#38BDF8', delay: '1.1s' },
-    { color: '#4ADE80', delay: '1.65s' },
-    { color: '#FFE033', delay: '0.35s' },
-    { color: '#FF3B4E', delay: '0.9s' },
-    { color: '#FBBF24', delay: '1.45s' },
-    { color: '#4ADE80', delay: '0.2s' },
-    { color: '#FF3B4E', delay: '0.75s' },
-    { color: '#38BDF8', delay: '1.3s' },
-    { color: '#FFE033', delay: '1.85s' },
-    { color: '#4ADE80', delay: '0.5s' },
+  const lucesAnoNuevo = [
+    { color: '#FFE066', delay: '0s' },
+    { color: '#F8FAFC', delay: '0.55s' },
+    { color: '#D4AF37', delay: '1.1s' },
+    { color: '#FDE68A', delay: '1.65s' },
+    { color: '#FFFFFF', delay: '0.35s' },
+    { color: '#FBBF24', delay: '0.9s' },
+    { color: '#E2E8F0', delay: '1.45s' },
+    { color: '#FFE066', delay: '0.2s' },
+    { color: '#D4AF37', delay: '0.75s' },
+    { color: '#F8FAFC', delay: '1.3s' },
+    { color: '#FDE68A', delay: '1.85s' },
+    { color: '#FFE066', delay: '0.5s' },
   ]
 
   return (
     <div className="app-shell">
       <style>{`
         :root {
-          --bg-primary: #070F1F;
-          --bg-secondary: rgba(12, 23, 46, 0.72);
-          --bg-card-solid: #0C172E;
+          --bg-primary: #060B18;
+          --bg-secondary: rgba(12, 20, 40, 0.76);
+          --bg-card-solid: #0C1428;
           --gold-primary: #D4AF37;
-          --gold-bright: #FFE033;
-          --xmas-crimson: #C92A3E;
-          --xmas-pine: #1B6B4E;
+          --gold-bright: #FFE066;
+          --champagne: #F5E6B8;
+          --silver-soft: #E2E8F0;
           --text-main: #FFFFFF;
           --text-muted: #CBD5E1;
         }
@@ -297,22 +297,22 @@ export default function Home() {
         @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes twinkle {
           0%, 100% { opacity: 0.35; transform: translateY(0px) scale(0.95); }
-          50% { opacity: 1; transform: translateY(-6px) scale(1.18); }
+          50% { opacity: 1; transform: translateY(-6px) scale(1.22); }
         }
         @keyframes ctaShimmer {
           0% { background-position: 0% 50%; }
           50% { background-position: 100% 50%; }
           100% { background-position: 0% 50%; }
         }
-        @keyframes xmasBulbToggle {
+        @keyframes nyBulbToggle {
           0%, 42% {
             opacity: 1;
             transform: scale(1.12);
-            box-shadow: 0 0 12px currentColor, 0 0 22px currentColor;
-            filter: brightness(1.25);
+            box-shadow: 0 0 12px currentColor, 0 0 24px currentColor;
+            filter: brightness(1.3);
           }
           48%, 92% {
-            opacity: 0.14;
+            opacity: 0.16;
             transform: scale(0.9);
             box-shadow: 0 0 0 transparent;
             filter: brightness(0.45);
@@ -320,8 +320,8 @@ export default function Home() {
           100% {
             opacity: 1;
             transform: scale(1.12);
-            box-shadow: 0 0 12px currentColor, 0 0 22px currentColor;
-            filter: brightness(1.25);
+            box-shadow: 0 0 12px currentColor, 0 0 24px currentColor;
+            filter: brightness(1.3);
           }
         }
         @keyframes ornamentSway {
@@ -329,7 +329,7 @@ export default function Home() {
           50% { transform: rotate(3deg); }
         }
 
-        .xmas-garland-bar {
+        .ny-garland-bar {
           position: relative;
           width: 100%;
           overflow: hidden;
@@ -339,36 +339,36 @@ export default function Home() {
           justify-content: center;
           align-items: flex-start;
           gap: 24px;
-          background: linear-gradient(180deg, rgba(21, 84, 61, 0.34), rgba(7, 15, 31, 0.08));
-          border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+          background: linear-gradient(180deg, rgba(212, 175, 55, 0.2), rgba(6, 11, 24, 0.08));
+          border-bottom: 1px solid rgba(212, 175, 55, 0.24);
         }
 
-        .xmas-garland-bar::before {
+        .ny-garland-bar::before {
           content: "";
           position: absolute;
           top: 9px;
           left: 0;
           right: 0;
-          height: 2px;
+          height: 1.5px;
           background: repeating-linear-gradient(
             90deg,
-            rgba(27, 107, 78, 0.85) 0px,
-            rgba(27, 107, 78, 0.85) 14px,
-            rgba(212, 175, 55, 0.45) 14px,
-            rgba(212, 175, 55, 0.45) 22px
+            rgba(212, 175, 55, 0.75) 0px,
+            rgba(212, 175, 55, 0.75) 14px,
+            rgba(226, 232, 240, 0.45) 14px,
+            rgba(226, 232, 240, 0.45) 22px
           );
         }
 
-        .xmas-bulb {
-          width: 11px;
-          height: 15px;
+        .ny-bulb {
+          width: 10px;
+          height: 14px;
           border-radius: 50% 50% 45% 45%;
           position: relative;
           z-index: 2;
-          animation: xmasBulbToggle 2.2s steps(1, end) infinite;
+          animation: nyBulbToggle 2.2s steps(1, end) infinite;
         }
 
-        .xmas-bulb::before {
+        .ny-bulb::before {
           content: "";
           position: absolute;
           top: -4px;
@@ -380,27 +380,27 @@ export default function Home() {
           border-radius: 2px 2px 0 0;
         }
 
-        .xmas-ornament-float {
+        .ny-ornament-float {
           position: fixed;
           top: 78px;
           z-index: 40;
           pointer-events: none;
           transform-origin: top center;
-          animation: ornamentSway 4.5s ease-in-out infinite;
-          opacity: 0.9;
+          animation: ornamentSway 4.8s ease-in-out infinite;
+          opacity: 0.92;
         }
 
-        .xmas-ornament-left { left: 18px; }
-        .xmas-ornament-right { right: 18px; animation-delay: 1.4s; }
+        .ny-ornament-left { left: 18px; }
+        .ny-ornament-right { right: 18px; animation-delay: 1.5s; }
         
         .mascota-float {
           animation: float 4s ease-in-out infinite;
-          filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 22px rgba(255, 224, 51, 0.2));
+          filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 24px rgba(255, 224, 102, 0.24));
         }
 
         .mascota-float-alt {
           animation: float 4.6s ease-in-out 1.1s infinite;
-          filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 22px rgba(255, 224, 51, 0.22));
+          filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 24px rgba(226, 232, 240, 0.24));
         }
 
         .mascota-solida {
@@ -426,24 +426,24 @@ export default function Home() {
           justify-content: center;
         }
 
-        .xmas-sparkle {
+        .ny-sparkle {
           position: absolute;
           color: var(--gold-bright);
           pointer-events: none;
-          animation: twinkle 3.2s ease-in-out infinite;
-          text-shadow: 0 0 14px rgba(255, 224, 51, 0.8);
+          animation: twinkle 3s ease-in-out infinite;
+          text-shadow: 0 0 16px rgba(255, 224, 102, 0.85);
           z-index: 3;
         }
 
-        .xmas-ribbon-banner {
-          background: linear-gradient(90deg, rgba(152, 23, 40, 0.92), rgba(12, 23, 46, 0.92) 50%, rgba(21, 84, 61, 0.92));
-          border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+        .ny-ribbon-banner {
+          background: linear-gradient(90deg, rgba(16, 24, 48, 0.96), rgba(140, 106, 26, 0.88) 50%, rgba(16, 24, 48, 0.96));
+          border-bottom: 1px solid rgba(255, 224, 102, 0.45);
           padding: 9px 5%;
           text-align: center;
           font-size: 12.5px;
           font-weight: 600;
           letter-spacing: 0.4px;
-          color: #FFF9EB;
+          color: #FFFDF2;
         }
         
         .app-shell { 
@@ -451,8 +451,8 @@ export default function Home() {
           font-family: "Inter", system-ui, sans-serif; 
           background-color: var(--bg-primary);
           background-image:
-            linear-gradient(180deg, rgba(7, 15, 31, 0.48) 0%, rgba(12, 23, 46, 0.42) 50%, rgba(7, 15, 31, 0.56) 100%),
-            url('/fondo-principal.jpg');
+            linear-gradient(180deg, rgba(6, 11, 24, 0.56) 0%, rgba(12, 20, 40, 0.48) 50%, rgba(6, 11, 24, 0.62) 100%),
+            url('/fondo-principal.png');
           background-size: cover;
           background-position: center top;
           background-attachment: fixed;
@@ -463,11 +463,11 @@ export default function Home() {
         
         .top-nav {
           display: flex; justify-content: space-between; align-items: center;
-          padding: 15px 5%; background: rgba(7, 15, 31, 0.88);
+          padding: 15px 5%; background: rgba(6, 11, 24, 0.9);
           position: fixed; top: 0; width: 100%;
           z-index: 1000;
-          border-bottom: 1px solid rgba(212, 175, 55, 0.25);
-          box-shadow: 0 6px 28px rgba(0, 0, 0, 0.35);
+          border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+          box-shadow: 0 6px 28px rgba(0, 0, 0, 0.4);
           box-sizing: border-box; transition: all 0.3s ease;
         }
 
@@ -484,7 +484,7 @@ export default function Home() {
           .nav-links-container {
             display: ${menuAbierto ? 'flex' : 'none'};
             flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%;
-            background: rgba(12, 23, 46, 0.97); padding: 25px; 
+            background: rgba(12, 20, 40, 0.97); padding: 25px; 
             border-bottom: 2px solid var(--gold-primary);
             box-shadow: 0 20px 40px rgba(0,0,0,0.65); z-index: 1001;
           }
@@ -502,17 +502,17 @@ export default function Home() {
 
         .hero-title {
           font-size: clamp(3.2rem, 7vw, 5.5rem); font-weight: 800; line-height: 1.05; margin: 0;
-          background: linear-gradient(135deg, #FFFFFF 0%, #FFF0A6 48%, var(--gold-primary) 100%);
+          background: linear-gradient(135deg, #FFFFFF 0%, #FFF3B0 45%, var(--gold-primary) 100%);
           -webkit-background-clip: text; -webkit-text-fill-color: transparent;
           letter-spacing: -1px;
           filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.45));
         }
 
-        .xmas-pill {
+        .ny-pill {
           display: inline-flex; align-items: center; gap: 8px;
-          background: linear-gradient(135deg, rgba(201, 42, 62, 0.42), rgba(27, 107, 78, 0.38));
-          border: 1px solid rgba(212, 175, 55, 0.55);
-          color: #FFF0A6;
+          background: linear-gradient(135deg, rgba(212, 175, 55, 0.3), rgba(226, 232, 240, 0.16));
+          border: 1px solid rgba(255, 224, 102, 0.55);
+          color: #FFF6CC;
           padding: 7px 16px;
           border-radius: 999px;
           font-size: 11.5px;
@@ -520,42 +520,42 @@ export default function Home() {
           letter-spacing: 1.1px;
           text-transform: uppercase;
           margin-bottom: 14px;
-          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
         }
 
         .btn-gold {
-          background: linear-gradient(135deg, #FFE64D, #D4AF37, #FFE033);
+          background: linear-gradient(135deg, #FFF099, #D4AF37, #FFE066);
           background-size: 200% 200%;
           animation: ctaShimmer 4s ease infinite;
-          color: #070F1F; border: none; padding: 15px 34px; 
+          color: #060B18; border: none; padding: 15px 34px; 
           border-radius: 50px; font-weight: 800; cursor: pointer; 
           text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
           transition: transform 0.3s ease, box-shadow 0.3s ease;
-          box-shadow: 0 10px 26px rgba(212, 175, 55, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.25) inset;
+          box-shadow: 0 10px 26px rgba(212, 175, 55, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.28) inset;
         }
-        .btn-gold:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 16px 32px rgba(255, 224, 51, 0.48); }
+        .btn-gold:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 16px 32px rgba(255, 224, 102, 0.5); }
 
         .btn-outline {
-          border: 1.5px solid rgba(212, 175, 55, 0.8); color: #FFF0A6; 
+          border: 1.5px solid rgba(212, 175, 55, 0.8); color: #FFF3B0; 
           padding: 14px 32px; border-radius: 50px; text-decoration: none; font-weight: 600;
-          transition: all 0.3s ease; background: rgba(12, 23, 46, 0.72);
+          transition: all 0.3s ease; background: rgba(12, 20, 40, 0.72);
         }
-        .btn-outline:hover { background: rgba(201, 42, 62, 0.3); border-color: var(--gold-bright); color: #FFFFFF; transform: translateY(-2px); }
+        .btn-outline:hover { background: rgba(212, 175, 55, 0.24); border-color: var(--gold-bright); color: #FFFFFF; transform: translateY(-2px); }
 
         .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 42px; }
         .stats-card { 
-          background: linear-gradient(160deg, rgba(12, 23, 46, 0.74), rgba(201, 42, 62, 0.14));
+          background: linear-gradient(160deg, rgba(12, 20, 40, 0.78), rgba(212, 175, 55, 0.14));
           padding: 20px; border-radius: 20px; 
-          text-align: center; border: 1px solid rgba(212, 175, 55, 0.28);
+          text-align: center; border: 1px solid rgba(212, 175, 55, 0.32);
           transition: transform 0.3s ease, border-color 0.3s ease;
-          box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+          box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
         }
-        .stats-card:hover { transform: translateY(-5px); border-color: rgba(255, 224, 51, 0.55); }
+        .stats-card:hover { transform: translateY(-5px); border-color: rgba(255, 224, 102, 0.6); }
 
         .section-padding { padding: 100px 5%; max-width: 1400px; margin: 0 auto; }
         .divider {
           height: 2px;
-          background: linear-gradient(90deg, transparent, rgba(201, 42, 62, 0.55), rgba(212, 175, 55, 0.75), rgba(27, 107, 78, 0.55), transparent);
+          background: linear-gradient(90deg, transparent, rgba(226, 232, 240, 0.45), rgba(212, 175, 55, 0.85), rgba(226, 232, 240, 0.45), transparent);
           margin: 0 5%;
         }
 
@@ -563,23 +563,23 @@ export default function Home() {
         .producto-card { 
           background: var(--bg-secondary);
           border-radius: 24px; overflow: hidden; 
-          border: 1px solid rgba(212, 175, 55, 0.26);
+          border: 1px solid rgba(212, 175, 55, 0.28);
           transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.3s ease; 
           position: relative;
           box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
         }
         .producto-card:hover { 
           transform: translateY(-10px); 
-          box-shadow: 0 28px 55px rgba(0,0,0,0.55), 0 0 28px rgba(201, 42, 62, 0.28); 
-          border-color: rgba(255, 224, 51, 0.55);
+          box-shadow: 0 28px 55px rgba(0,0,0,0.55), 0 0 28px rgba(212, 175, 55, 0.28); 
+          border-color: rgba(255, 224, 102, 0.6);
         }
         .producto-card img { width: 100%; height: 240px; object-fit: cover; transition: transform 0.5s ease; }
         .producto-card:hover img { transform: scale(1.05); }
 
         .producto-badge {
           position: absolute; top: 16px; left: 16px; 
-          background: linear-gradient(135deg, #D92B3A, #961622); color: #FFFFFF; 
-          border: 1px solid rgba(255, 224, 51, 0.65);
+          background: linear-gradient(135deg, #D4AF37, #8F6B13); color: #060B18; 
+          border: 1px solid rgba(255, 246, 204, 0.8);
           font-size: 11px; font-weight: 800; padding: 6px 14px; border-radius: 30px;
           letter-spacing: 0.4px; box-shadow: 0 6px 16px rgba(0,0,0,0.45);
           z-index: 2;
@@ -591,18 +591,18 @@ export default function Home() {
           font-size: 13px; font-weight: 700; text-decoration: none; transition: all 0.25s ease;
         }
         .cta-primaria {
-          background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.08));
+          background: linear-gradient(135deg, rgba(212, 175, 55, 0.24), rgba(212, 175, 55, 0.08));
           color: var(--gold-bright);
           border: 1px solid var(--gold-primary);
         }
-        .cta-primaria:hover { background: var(--gold-primary); color: #070F1F; box-shadow: 0 6px 18px rgba(212, 175, 55, 0.35); }
-        .cta-secundaria { color: var(--text-muted); background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); }
+        .cta-primaria:hover { background: var(--gold-primary); color: #060B18; box-shadow: 0 6px 18px rgba(212, 175, 55, 0.35); }
+        .cta-secundaria { color: var(--text-muted); background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); }
         .cta-secundaria:hover { color: var(--text-main); background: rgba(255,255,255,0.14); }
 
         .trust-bar {
           display: flex; flex-wrap: wrap; justify-content: center; gap: 15px 40px;
           padding: 15px 5%;
-          background: rgba(12, 23, 46, 0.78);
+          background: rgba(12, 20, 40, 0.8);
           border-bottom: 1px solid rgba(212, 175, 55, 0.22);
           font-size: 13px; color: #E2E8F0;
         }
@@ -614,18 +614,18 @@ export default function Home() {
         }
         .garantia-item {
           text-align: center; padding: 24px 20px;
-          background: rgba(12, 23, 46, 0.68);
+          background: rgba(12, 20, 40, 0.7);
           border: 1px solid rgba(212, 175, 55, 0.22);
           border-radius: 20px; transition: transform 0.3s ease, border-color 0.3s ease;
         }
-        .garantia-item:hover { transform: translateY(-5px); border-color: rgba(255, 224, 51, 0.45); }
+        .garantia-item:hover { transform: translateY(-5px); border-color: rgba(255, 224, 102, 0.45); }
         .garantia-item .icono { font-size: 32px; margin-bottom: 15px; display: inline-block; }
         .garantia-item h4 { margin: 0 0 10px 0; font-size: 15px; color: var(--text-main); font-weight: 700; }
         .garantia-item p { margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.5; }
 
         .testimonios-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 50px; }
         .testimonio-card { 
-          background: rgba(12, 23, 46, 0.72);
+          background: rgba(12, 20, 40, 0.74);
           border: 1px solid rgba(212, 175, 55, 0.24); border-radius: 24px; padding: 30px;
           position: relative; box-shadow: 0 14px 34px rgba(0,0,0,0.3);
         }
@@ -642,24 +642,24 @@ export default function Home() {
           display: flex; flex-direction: column; justify-content: space-between;
           box-shadow: 0 14px 32px rgba(0,0,0,0.3);
         }
-        .sucursal-card:hover { transform: translateY(-6px); border-color: rgba(255, 224, 51, 0.45); }
+        .sucursal-card:hover { transform: translateY(-6px); border-color: rgba(255, 224, 102, 0.45); }
 
         .resena-form {
           max-width: 600px; margin: 30px auto 50px;
-          background: rgba(12, 23, 46, 0.78);
+          background: rgba(12, 20, 40, 0.8);
           border: 1px solid rgba(212, 175, 55, 0.28); border-radius: 24px; padding: 30px;
           box-shadow: 0 20px 40px rgba(0,0,0,0.35);
         }
         .resena-textarea {
           width: 100%; box-sizing: border-box; padding: 16px; border-radius: 12px;
-          border: 1px solid rgba(255,255,255,0.16); background: rgba(7, 15, 31, 0.72); 
+          border: 1px solid rgba(255,255,255,0.16); background: rgba(6, 11, 24, 0.72); 
           color: white; font-family: inherit; font-size: 14px; resize: vertical; transition: border 0.3s ease;
         }
         .resena-textarea:focus { outline: none; border-color: var(--gold-primary); }
 
         .input-elegante {
           padding: 12px 16px; width: 100%; border-radius: 12px;
-          border: 1px solid rgba(255,255,255,0.16); background: rgba(7, 15, 31, 0.72);
+          border: 1px solid rgba(255,255,255,0.16); background: rgba(6, 11, 24, 0.72);
           color: white; margin-bottom: 12px; box-sizing: border-box; font-size: 14px;
           transition: border 0.3s ease;
         }
@@ -676,7 +676,7 @@ export default function Home() {
 
         .diseno-3d-float {
           position: fixed; bottom: 100px; right: 30px; z-index: 1200;
-          background: rgba(12, 23, 46, 0.92); color: var(--gold-primary); 
+          background: rgba(12, 20, 40, 0.92); color: var(--gold-primary); 
           width: 60px; height: 60px; border-radius: 50%;
           display: flex; align-items: center; justify-content: center; 
           text-decoration: none; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
@@ -686,7 +686,7 @@ export default function Home() {
         .diseno-3d-float:hover { 
           transform: scale(1.1); 
           background: var(--gold-primary); 
-          color: #070F1F; 
+          color: #060B18; 
         }
 
         .tiktok-float {
@@ -701,14 +701,14 @@ export default function Home() {
 
         .compartir-float {
           position: fixed; bottom: 240px; right: 30px; z-index: 1200;
-          background: rgba(12, 23, 46, 0.92); color: var(--gold-primary);
+          background: rgba(12, 20, 40, 0.92); color: var(--gold-primary);
           width: 60px; height: 60px; border-radius: 50%;
           display: flex; align-items: center; justify-content: center;
           box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
           border: 1px solid var(--gold-primary);
           cursor: pointer; transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
         }
-        .compartir-float:hover { transform: scale(1.1); background: var(--gold-primary); color: #070F1F; }
+        .compartir-float:hover { transform: scale(1.1); background: var(--gold-primary); color: #060B18; }
 
         @media (max-width: 768px) {
           .app-shell {
@@ -717,8 +717,8 @@ export default function Home() {
             background-size: 100% auto;
             background-repeat: repeat-y;
             background-image:
-              linear-gradient(180deg, rgba(7, 15, 31, 0.36) 0%, rgba(12, 23, 46, 0.32) 50%, rgba(7, 15, 31, 0.44) 100%),
-              url('/fondo-principal.jpg');
+              linear-gradient(180deg, rgba(6, 11, 24, 0.42) 0%, rgba(12, 20, 40, 0.36) 50%, rgba(6, 11, 24, 0.5) 100%),
+              url('/fondo-principal.png');
           }
           .producto-card,
           .garantia-item,
@@ -728,17 +728,17 @@ export default function Home() {
           .stats-card {
             backdrop-filter: none;
             -webkit-backdrop-filter: none;
-            background: rgba(12, 23, 46, 0.68);
+            background: rgba(12, 20, 40, 0.72);
           }
-          .xmas-garland-bar {
+          .ny-garland-bar {
             gap: 12px;
             padding: 6px 8px 10px;
           }
-          .xmas-bulb {
+          .ny-bulb {
             width: 8px;
             height: 11px;
           }
-          .xmas-ornament-float {
+          .ny-ornament-float {
             display: none;
           }
           .hero-section { flex-direction: column; text-align: center; padding-top: 125px; }
@@ -754,7 +754,7 @@ export default function Home() {
         <div className="brand" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <img src="/logo.jpg" alt="Logo" style={{ width: '40px', height: '40px', borderRadius: '10px', border: '1px solid rgba(212, 175, 55, 0.5)' }} />
           <span style={{ fontWeight: '800', color: 'var(--text-main)', fontSize: '18px', letterSpacing: '-0.5px' }}>
-            MuebLess <span style={{ color: 'var(--gold-primary)', fontWeight: '400' }}>is Better</span> <span title="Edición Navideña" style={{ fontSize: '15px' }}>🎄</span>
+            MuebLess <span style={{ color: 'var(--gold-primary)', fontWeight: '400' }}>is Better</span> <span title="Edición Año Nuevo 2027" style={{ fontSize: '15px' }}>🥂</span>
           </span>
         </div>
 
@@ -787,7 +787,7 @@ export default function Home() {
           )}
 
           {showLogin && (
-            <div ref={loginRef} className="login-modal-responsive" style={{ position: 'absolute', right: '5%', top: '75px', background: 'rgba(12, 23, 46, 0.96)', padding: '30px', borderRadius: '24px', width: '300px', border: '1px solid rgba(212, 175, 55, 0.3)', boxShadow: '0 20px 50px rgba(0,0,0,0.85)' }}>
+            <div ref={loginRef} className="login-modal-responsive" style={{ position: 'absolute', right: '5%', top: '75px', background: 'rgba(12, 20, 40, 0.96)', padding: '30px', borderRadius: '24px', width: '300px', border: '1px solid rgba(212, 175, 55, 0.3)', boxShadow: '0 20px 50px rgba(0,0,0,0.85)' }}>
               <h4 style={{ margin: '0 0 20px 0', textAlign: 'center', color: 'var(--text-main)', fontSize: '16px' }}>Bienvenido de nuevo ✨</h4>
               <input type="text" placeholder="Carnet / CI" value={carnet} onChange={e => setCarnet(e.target.value)} className="input-elegante" />
               <input type="password" placeholder="Contraseña" value={password} onChange={e => setPassword(e.target.value)} className="input-elegante" />
@@ -810,16 +810,16 @@ export default function Home() {
         </button>
       </nav>
 
-      {/* CINTA NAVIDEÑA + SERIE DE LUCES QUE PRENDEN Y APAGAN + BARRA DE CONFIANZA */}
+      {/* CINTA AÑO NUEVO + SERIE DE LUCES DORADAS Y PLATEADAS + BARRA DE CONFIANZA */}
       <div style={{ marginTop: '70px' }}>
-        <div className="xmas-ribbon-banner">
-          🎄✨ Especial de Navidad: Renueva tu hogar con muebles de ingeniería a medida y entrega garantizada en toda Bolivia ✨🎁
+        <div className="ny-ribbon-banner">
+          🎆🥂 Especial de Año Nuevo 2027: Inicia el año renovando tu hogar con muebles de ingeniería a medida y entrega garantizada en toda Bolivia ✨🍾
         </div>
-        <div className="xmas-garland-bar" aria-hidden="true">
-          {lucesNavidenas.map((luz, idx) => (
+        <div className="ny-garland-bar" aria-hidden="true">
+          {lucesAnoNuevo.map((luz, idx) => (
             <span
               key={idx}
-              className="xmas-bulb"
+              className="ny-bulb"
               style={{
                 backgroundColor: luz.color,
                 color: luz.color,
@@ -837,125 +837,70 @@ export default function Home() {
         </div>
       </div>
 
-{/* ESFERAS NAVIDEÑAS REALISTAS LATERALES (SOLO ESCRITORIO) */}
-<div className="xmas-ornament-float xmas-ornament-left" aria-hidden="true">
-  <svg width="68" height="126" viewBox="0 0 68 126" fill="none">
-    <defs>
-      <radialGradient id="bolaRoja3D" cx="34%" cy="28%" r="70%">
-        <stop offset="0%" stopColor="#FF9AA6" />
-        <stop offset="22%" stopColor="#E02438" />
-        <stop offset="68%" stopColor="#9E1120" />
-        <stop offset="100%" stopColor="#42040B" />
-      </radialGradient>
-      <linearGradient id="casquilloOro" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stopColor="#8C6214" />
-        <stop offset="35%" stopColor="#FFF099" />
-        <stop offset="65%" stopColor="#D4AF37" />
-        <stop offset="100%" stopColor="#6E4A0B" />
-      </linearGradient>
-      <radialGradient id="reflejoLuz" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.85" />
-        <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
-      </radialGradient>
-    </defs>
+      {/* ADORNOS DE AÑO NUEVO REALISTAS LATERALES (SOLO ESCRITORIO) */}
+      <div className="ny-ornament-float ny-ornament-left" aria-hidden="true">
+        <svg width="68" height="126" viewBox="0 0 68 126" fill="none">
+          <defs>
+            <radialGradient id="bolaOro3D" cx="34%" cy="28%" r="70%">
+              <stop offset="0%" stopColor="#FFFBE0" />
+              <stop offset="28%" stopColor="#F5C84B" />
+              <stop offset="72%" stopColor="#B8861B" />
+              <stop offset="100%" stopColor="#422A03" />
+            </radialGradient>
+            <linearGradient id="casquilloOroNY" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#7A5612" />
+              <stop offset="40%" stopColor="#FFF6B8" />
+              <stop offset="100%" stopColor="#634308" />
+            </linearGradient>
+            <radialGradient id="reflejoLuzNY" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.9" />
+              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          <line x1="34" y1="0" x2="34" y2="30" stroke="#FFE066" strokeWidth="1.4" />
+          <circle cx="34" cy="30" r="3.5" stroke="#FFF3B0" strokeWidth="1.4" fill="none" />
+          <rect x="27" y="33" width="14" height="9" rx="2" fill="url(#casquilloOroNY)" />
+          <circle cx="34" cy="72" r="28" fill="url(#bolaOro3D)" />
+          <text x="34" y="77" textAnchor="middle" fill="#FFFBE6" fontSize="13" fontWeight="800" fontFamily="sans-serif" letterSpacing="0.5">2027</text>
+          <ellipse cx="24" cy="54" rx="8" ry="5" transform="rotate(-28 24 54)" fill="url(#reflejoLuzNY)" />
+          <circle cx="20" cy="51" r="2.2" fill="#FFFFFF" opacity="0.9" />
+        </svg>
+      </div>
 
-    {/* Hilo fino */}
-    <line x1="34" y1="0" x2="34" y2="30" stroke="#E8C968" strokeWidth="1.4" />
-    <circle cx="34" cy="30" r="3.5" stroke="#FFE066" strokeWidth="1.4" fill="none" />
-
-    {/* Casquillo metálico */}
-    <rect x="27" y="33" width="14" height="9" rx="2" fill="url(#casquilloOro)" />
-    <line x1="28" y1="36" x2="40" y2="36" stroke="#FFF8C9" strokeWidth="0.8" opacity="0.7" />
-
-    {/* Bola roja con volumen 3D */}
-    <circle cx="34" cy="72" r="28" fill="url(#bolaRoja3D)" />
-
-    {/* Banda dorada sutil con relieve */}
-    <path
-      d="M7.5 65C20 75 48 75 60.5 65"
-      stroke="url(#casquilloOro)"
-      strokeWidth="3"
-      strokeLinecap="round"
-      opacity="0.9"
-    />
-    <path
-      d="M8.5 79C20.5 89 47.5 89 59.5 79"
-      stroke="url(#casquilloOro)"
-      strokeWidth="2"
-      strokeLinecap="round"
-      opacity="0.75"
-    />
-
-    {/* Brillo especular superior izquierdo */}
-    <ellipse
-      cx="24"
-      cy="55"
-      rx="8"
-      ry="5"
-      transform="rotate(-28 24 55)"
-      fill="url(#reflejoLuz)"
-    />
-    <circle cx="20" cy="52" r="2.2" fill="#FFFFFF" opacity="0.9" />
-  </svg>
-</div>
-
-<div className="xmas-ornament-float xmas-ornament-right" aria-hidden="true">
-  <svg width="68" height="126" viewBox="0 0 68 126" fill="none">
-    <defs>
-      <radialGradient id="bolaDorada3D" cx="34%" cy="28%" r="70%">
-        <stop offset="0%" stopColor="#FFF7B2" />
-        <stop offset="28%" stopColor="#F2C94C" />
-        <stop offset="72%" stopColor="#B8861B" />
-        <stop offset="100%" stopColor="#4A3104" />
-      </radialGradient>
-      <linearGradient id="casquilloPlataOro" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stopColor="#7A5612" />
-        <stop offset="40%" stopColor="#FFF6B8" />
-        <stop offset="100%" stopColor="#634308" />
-      </linearGradient>
-      <radialGradient id="reflejoLuzDer" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.85" />
-        <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
-      </radialGradient>
-    </defs>
-
-    {/* Hilo fino */}
-    <line x1="34" y1="0" x2="34" y2="30" stroke="#E8C968" strokeWidth="1.4" />
-    <circle cx="34" cy="30" r="3.5" stroke="#FFE066" strokeWidth="1.4" fill="none" />
-
-    {/* Casquillo metálico */}
-    <rect x="27" y="33" width="14" height="9" rx="2" fill="url(#casquilloPlataOro)" />
-
-    {/* Bola dorada con volumen 3D */}
-    <circle cx="34" cy="72" r="28" fill="url(#bolaDorada3D)" />
-
-    {/* Detalle festivo */}
-    <path
-      d="M7 72C20 61 48 61 61 72"
-      stroke="#FFF9D6"
-      strokeWidth="2"
-      strokeLinecap="round"
-      opacity="0.65"
-    />
-
-    {/* Brillo especular */}
-    <ellipse
-      cx="24"
-      cy="55"
-      rx="8"
-      ry="5"
-      transform="rotate(-28 24 55)"
-      fill="url(#reflejoLuzDer)"
-    />
-    <circle cx="20" cy="52" r="2.2" fill="#FFFFFF" opacity="0.9" />
-  </svg>
-</div>
+      <div className="ny-ornament-float ny-ornament-right" aria-hidden="true">
+        <svg width="68" height="126" viewBox="0 0 68 126" fill="none">
+          <defs>
+            <radialGradient id="bolaPlata3D" cx="34%" cy="28%" r="70%">
+              <stop offset="0%" stopColor="#FFFFFF" />
+              <stop offset="30%" stopColor="#CBD5E1" />
+              <stop offset="72%" stopColor="#64748B" />
+              <stop offset="100%" stopColor="#1E293B" />
+            </radialGradient>
+            <linearGradient id="casquilloPlataNY" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#475569" />
+              <stop offset="45%" stopColor="#F8FAFC" />
+              <stop offset="100%" stopColor="#334155" />
+            </linearGradient>
+            <radialGradient id="reflejoLuzDerNY" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.9" />
+              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          <line x1="34" y1="0" x2="34" y2="30" stroke="#E2E8F0" strokeWidth="1.4" />
+          <circle cx="34" cy="30" r="3.5" stroke="#FFFFFF" strokeWidth="1.4" fill="none" />
+          <rect x="27" y="33" width="14" height="9" rx="2" fill="url(#casquilloPlataNY)" />
+          <circle cx="34" cy="72" r="28" fill="url(#bolaPlata3D)" />
+          <path d="M34 55 L37.5 67.5 L50 71 L37.5 74.5 L34 87 L30.5 74.5 L18 71 L30.5 67.5 Z" fill="#FFF3B0" opacity="0.9" />
+          <ellipse cx="24" cy="54" rx="8" ry="5" transform="rotate(-28 24 54)" fill="url(#reflejoLuzDerNY)" />
+          <circle cx="20" cy="51" r="2.2" fill="#FFFFFF" opacity="0.95" />
+        </svg>
+      </div>
 
       {/* HERO SECTION */}
       <div className="hero-section">
         <div className="hero-text">
-          <span className="xmas-pill">
-            <span>🎁</span> Edición Navideña · Ingeniería de Interiores
+          <span className="ny-pill">
+            <span>🎆</span> Edición Año Nuevo 2027 · Ingeniería de Interiores
           </span>
           <span style={{ color: 'var(--gold-primary)', fontSize: '12px', letterSpacing: '3px', textTransform: 'uppercase', fontWeight: '700', display: 'block', marginBottom: '12px', textShadow: '0 2px 8px rgba(0,0,0,0.7)' }}>
             Más que muebles, ingeniería de interiores
@@ -964,14 +909,14 @@ export default function Home() {
             MuebLess<br/>is Better.
           </h1>
           <p style={{ color: '#F1F5F9', lineHeight: '1.8', fontSize: '1.15rem', maxWidth: '510px', margin: '20px 0 30px 0', textShadow: '0 2px 12px rgba(0,0,0,0.75)' }}>
-            Estrena el mueble exacto que tu hogar merece estas fiestas. Acabados impecables en acero y melamina, diseño a medida y entrega garantizada.
+            Comienza el 2027 estrenando el mueble exacto que tu hogar merece. Acabados impecables en acero y melamina, diseño a medida y entrega garantizada.
           </p>
           <div style={{ display: 'flex', gap: '15px', flexWrap: 'wrap' }}>
             <button
               className="btn-gold"
               onClick={() => { window.location.href = tipoUsuario === 'cliente' ? '/mi-cuenta' : '/registro' }}
             >
-              Descubrir Colección 🎄
+              Descubrir Colección 🥂
             </button>
             <a href="/cotizador" className="btn-outline">Cotizar a Medida ✨</a>
           </div>
@@ -993,15 +938,15 @@ export default function Home() {
 
         <div style={{ textAlign: 'center', flex: '1.15', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
           <div className="mascotas-duo">
-            <span className="xmas-sparkle" style={{ top: '4px', left: '12px', fontSize: '20px', animationDelay: '0s' }}>✦</span>
-            <span className="xmas-sparkle" style={{ top: '12px', right: '14px', fontSize: '16px', animationDelay: '1.1s' }}>❄</span>
-            <span className="xmas-sparkle" style={{ bottom: '10px', left: '20px', fontSize: '16px', animationDelay: '0.6s' }}>✦</span>
-            <span className="xmas-sparkle" style={{ bottom: '6px', right: '18px', fontSize: '20px', animationDelay: '1.7s' }}>✦</span>
+            <span className="ny-sparkle" style={{ top: '4px', left: '12px', fontSize: '22px', animationDelay: '0s' }}>✦</span>
+            <span className="ny-sparkle" style={{ top: '12px', right: '14px', fontSize: '18px', animationDelay: '1.1s' }}>✧</span>
+            <span className="ny-sparkle" style={{ bottom: '10px', left: '20px', fontSize: '18px', animationDelay: '0.6s' }}>✦</span>
+            <span className="ny-sparkle" style={{ bottom: '6px', right: '18px', fontSize: '22px', animationDelay: '1.7s' }}>✦</span>
 
             <div className="mascota-card-item">
               <img
                 src="/mascota-navidad.png"
-                alt="Mascota Navideña MuebLess is Better"
+                alt="Mascota MuebLess is Better"
                 className="mascota-float mascota-solida"
                 style={{ width: '100%', maxWidth: '290px', objectFit: 'contain' }}
               />
@@ -1010,7 +955,7 @@ export default function Home() {
             <div className="mascota-card-item">
               <img
                 src="/mascota-mujer.png"
-                alt="Mascota Femenina Navideña MuebLess is Better"
+                alt="Mascota Femenina MuebLess is Better"
                 className="mascota-float-alt mascota-solida"
                 style={{ width: '100%', maxWidth: '300px', objectFit: 'contain' }}
               />
@@ -1021,9 +966,9 @@ export default function Home() {
 
       {/* PROMOCIONES */}
       {configPortada && configPortada.activa && (
-        <section id="promociones" style={{ padding: '60px 5%', textAlign: 'center', background: 'rgba(12, 23, 46, 0.45)', borderTop: '1px solid rgba(212, 175, 55, 0.18)' }}>
+        <section id="promociones" style={{ padding: '60px 5%', textAlign: 'center', background: 'rgba(12, 20, 40, 0.45)', borderTop: '1px solid rgba(212, 175, 55, 0.18)' }}>
           <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
-            <h2 style={{ fontSize: '2rem', color: 'var(--text-main)', marginBottom: '40px', fontWeight: '800', textShadow: '0 2px 10px rgba(0,0,0,0.7)' }}>🎄 Oportunidades <span style={{ color: 'var(--gold-primary)' }}>Exclusivas</span></h2>
+            <h2 style={{ fontSize: '2rem', color: 'var(--text-main)', marginBottom: '40px', fontWeight: '800', textShadow: '0 2px 10px rgba(0,0,0,0.7)' }}>🎆 Oportunidades <span style={{ color: 'var(--gold-primary)' }}>Exclusivas</span></h2>
             <a href={configPortada.link_destino} style={{ display: 'inline-block', borderRadius: '24px', overflow: 'hidden', boxShadow: '0 20px 50px rgba(0,0,0,0.55)', transition: 'transform 0.3s ease' }} className="promo-banner-hover">
               <img src={configPortada.imagen_url} alt="Banner Promocional" style={{ width: '100%', maxWidth: '1000px', display: 'block' }} />
             </a>
@@ -1036,9 +981,9 @@ export default function Home() {
       {/* PRODUCTOS DESTACADOS */}
       <div id="productos" className="section-padding">
         <div style={{ textAlign: 'center', marginBottom: '60px', textShadow: '0 2px 10px rgba(0,0,0,0.7)' }}>
-          <span style={{ color: 'var(--gold-primary)', fontSize: '12px', letterSpacing: '2px', textTransform: 'uppercase', fontWeight: '700' }}>Catálogo Navideño</span>
+          <span style={{ color: 'var(--gold-primary)', fontSize: '12px', letterSpacing: '2px', textTransform: 'uppercase', fontWeight: '700' }}>Catálogo 2027</span>
           <h2 style={{ fontSize: '2.5rem', color: 'var(--text-main)', marginTop: '10px' }}>Selección <span style={{ color: 'var(--gold-primary)' }}>Destacada</span> ✨</h2>
-          <p style={{ color: '#F1F5F9', fontSize: '15px', maxWidth: '600px', margin: '15px auto 0' }}>Piezas diseñadas para transformar la estética de tu hogar con máxima funcionalidad en estas fiestas.</p>
+          <p style={{ color: '#F1F5F9', fontSize: '15px', maxWidth: '600px', margin: '15px auto 0' }}>Piezas diseñadas para transformar la estética de tu hogar con máxima funcionalidad en este nuevo año.</p>
         </div>
         
         <div className="producto-grid">
@@ -1188,7 +1133,7 @@ export default function Home() {
 
       <div className="divider"></div>
 
-      {/* SUCURSALES (Diseño Limpio) */}
+      {/* SUCURSALES */}
       <div id="ubicacion" className="section-padding">
         <div style={{ textAlign: 'center', marginBottom: '50px', textShadow: '0 2px 10px rgba(0,0,0,0.7)' }}>
           <h2 style={{ fontSize: '2.5rem', color: 'var(--text-main)' }}>Nuestras <span style={{ color: 'var(--gold-primary)' }}>Sucursales</span></h2>
@@ -1221,7 +1166,7 @@ export default function Home() {
         </div>
 
         {/* COMPARTIR DIRECCIÓN O REFERENCIA PERSONALIZADA */}
-        <div style={{ background: 'rgba(12, 23, 46, 0.78)', padding: '30px', borderRadius: '24px', border: '1px solid rgba(212, 175, 55, 0.3)', maxWidth: '700px', margin: '50px auto 0', textAlign: 'center', boxShadow: '0 18px 40px rgba(0,0,0,0.35)' }}>
+        <div style={{ background: 'rgba(12, 20, 40, 0.8)', padding: '30px', borderRadius: '24px', border: '1px solid rgba(212, 175, 55, 0.3)', maxWidth: '700px', margin: '50px auto 0', textAlign: 'center', boxShadow: '0 18px 40px rgba(0,0,0,0.35)' }}>
           <h4 style={{ color: 'var(--text-main)', margin: '0 0 10px 0', fontSize: '1.2rem' }}>¿Deseas compartir una dirección o referencia propia?</h4>
           <p style={{ fontSize: '14px', color: 'var(--text-muted)', marginBottom: '20px' }}>Escribe tu ubicación exacta para envíos, entregas o proyectos y envíala directamente por WhatsApp:</p>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
@@ -1248,12 +1193,12 @@ export default function Home() {
       </div>
 
       {/* FOOTER PREMIUM */}
-      <footer style={{ padding: '60px 5%', textAlign: 'center', background: 'rgba(7, 15, 31, 0.88)', borderTop: '2px solid rgba(212, 175, 55, 0.28)' }}>
+      <footer style={{ padding: '60px 5%', textAlign: 'center', background: 'rgba(6, 11, 24, 0.9)', borderTop: '2px solid rgba(212, 175, 55, 0.3)' }}>
         <h2 style={{ color: 'var(--text-main)', margin: '0 0 10px 0', fontSize: '1.5rem', letterSpacing: '-0.5px' }}>
-          MuebLess <span style={{ color: 'var(--gold-primary)', fontWeight: '400' }}>is Better</span> 🎄
+          MuebLess <span style={{ color: 'var(--gold-primary)', fontWeight: '400' }}>is Better</span> 🥂
         </h2>
-        <p style={{ color: '#FFF0A6', fontSize: '13.5px', margin: '0 0 18px 0' }}>
-          ¡Feliz Navidad y próspero Año Nuevo con espacios que inspiran!
+        <p style={{ color: '#FFF3B0', fontSize: '13.5px', margin: '0 0 18px 0' }}>
+          ¡Feliz Año Nuevo 2027! Que tus espacios inspiren grandes momentos.
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '24px', margin: '20px 0 30px', fontSize: '13px', color: 'var(--text-muted)' }}>
           <span>🛡️ Garantía Absoluta</span>
