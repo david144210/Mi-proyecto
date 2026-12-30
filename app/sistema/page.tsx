@@ -346,6 +346,7 @@ export default function Sistema() {
             <>
               <a href="/entregas" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>📦</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Despachos</h3></a>
               <a href="/cobros" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>💲</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Cobros</h3></a>
+              <a href="/cobros/consulta" style={cardStyle} className="sistema-card-hover"><div style={{ fontSize: '38px', marginBottom: '10px' }}>📰</div><h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Informe de cobros</h3></a>
             </>
           )}
           {(esAdmin || !!usuario?.cargos?.puede_ver_entregas || !!usuario?.cargos?.puede_ver_mk) && (
